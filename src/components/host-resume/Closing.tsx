@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HOST, HOST_CONTACT_QR, HOST_LEGAL_LINKS } from "@/constants/hostTsengTian";
+import { HOST, HOST_COMPANY_LOGO, HOST_CONTACT_QR, HOST_LEGAL_LINKS } from "@/constants/hostTsengTian";
 import { SITE } from "@/constants/site";
 import Reveal from "./Reveal";
 
@@ -12,7 +12,7 @@ export default function Closing() {
     <section id="contact" className="bg-stage-ink px-5 pt-6 pb-12 md:pt-10 md:pb-16 lg:px-8">
       <Reveal className="mx-auto max-w-4xl border-t border-stage-line pt-10 md:pt-14">
         {/* 公司 Logo 試過四個位置（QR 旁邊等高、頁尾置中、標題後面、電腦版中間欄），Rice 2026-12-09 最後：
-            「這個logo位置太勉強了，先拿掉好了」→ 這一區現在不放 Logo。要再放先問 Rice 要放哪。 */}
+            「這個logo位置太勉強了，先拿掉好了」→ 這一區不放 Logo。後來只留公司名稱的字，放在下面的頁尾（Colophon）。 */}
         <div className="grid gap-9 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
           <div>
             <h2 className="font-stage text-3xl leading-tight text-stage-cream md:text-[2.5rem]">{HOST.closingTitle}</h2>
@@ -59,10 +59,23 @@ export default function Closing() {
   );
 }
 
-/** 頁尾：只有兩個很小、很淡的連結 */
+/** 頁尾：公司名稱的字（只有中文和英文兩行，沒有彩色圖形；Rice 2026-12-09），下面兩個很小、很淡的連結 */
 export function Colophon() {
   return (
     <footer className="bg-stage-ink pb-8 text-center text-xs text-stage-mute/80">
+      <Link
+        href={HOST_COMPANY_LOGO.href}
+        className="mx-auto mb-5 block w-fit opacity-80 transition-opacity hover:opacity-100 md:mb-6"
+      >
+        <Image
+          src={HOST_COMPANY_LOGO.src}
+          alt={SITE.name}
+          width={HOST_COMPANY_LOGO.w}
+          height={HOST_COMPANY_LOGO.h}
+          sizes="364px"
+          className="h-9 w-auto md:h-10"
+        />
+      </Link>
       <nav className="flex justify-center gap-5">
         {HOST_LEGAL_LINKS.map((l) => (
           <Link key={l.href} href={l.href} className="underline-offset-2 transition-colors hover:text-stage-cream hover:underline">

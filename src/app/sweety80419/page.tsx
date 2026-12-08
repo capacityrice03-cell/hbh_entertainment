@@ -92,7 +92,7 @@ export default function HostTsengTianPage() {
               <EraBand era={HOST_ERA_CHEER} />
               <div className="mx-auto max-w-7xl px-5 lg:px-8">
                 <Timeline
-                  entries={HOST_TIMELINE.filter((e) => startYear(e.year) < ERA_START && e.year !== HOST_ERA_SHOW.years)}
+                  entries={HOST_TIMELINE.filter((e) => startYear(e.year) < ERA_START && e.year !== HOST_ERA_SHOW.timelineYear)}
                 />
               </div>
             </>

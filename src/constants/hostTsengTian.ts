@@ -70,12 +70,14 @@ export const HOST_CONTACT_QR = {
 // 第一版放在 QR 右邊、跟 QR 等高，Rice 看了：「logo的高度比例好像跟旁邊的不太對，不要等大，拆開放」
 // → 第二版獨立放在頁尾、置中，Rice：「底下logo加的好詭異好醜」「手機版加在與您合作後方，適中大小（可以稍小 但底部對齊）」
 // → 第三版接在「期待與您的合作」標題後面、電腦版放中間欄；Rice 看了線上：「這個logo位置太勉強了，先拿掉好了」
-// → 現在頁面上沒有用這個 Logo（這份資料先留著，要再放先問 Rice 放哪）。
-// 用深色底的白字版（跟提案頁同一張圖），點了回官網首頁。
+// → 先拿掉。接著 Rice：「只留logo的中文和英文 這樣應該好擺放了吧」
+// → 現在：只有「好不好娛樂／Haobuhao Entertainment」兩行字（從白字版 Logo 裁掉上面的彩色圖形），
+//    小小一個放在頁尾、置中，在隱私權政策／服務條款上面，點了回官網首頁。
+// 重裁：magick public\images\proposal\logo-light.png -crop 1225x316+0+430 +repage -trim +repage company-wordmark.png
 export const HOST_COMPANY_LOGO = {
-  src: "/images/proposal/logo-light.png",
-  w: 1225,
-  h: 746,
+  src: `${IMG}/company-wordmark.png`,
+  w: 1185,
+  h: 262,
   href: "/",
 } as const;
 
@@ -299,7 +301,7 @@ export type EraPhoto = HostPhoto & {
 
 export const HOST_ERA = {
   id: "aov",
-  years: "2020–2024",
+  years: "2020–2027", // Rice 2026-12-09 從「2020–2024」改的。注意：page.tsx 的 ERA_START／ERA_END（2020～2024）是決定時間軸哪幾年被這一塊取代，沒有跟著改
   title: "傳說對決官方賽事主持人", // 草稿
   intro:
     "2020 年加入傳說對決職業聯賽主持，隔年站上夏季總決賽舞台。2023 年第一次主持國際賽，到泰國曼谷主持 APL；2024 年再到越南胡志明市主持 AIC。五年之間，主持的舞台從台灣延伸到泰國、越南。", // 草稿，Rice 還沒選
@@ -380,8 +382,11 @@ export const HOST_ERA = {
 // 五則圖文都是她 2022 年 10 月的 IG 貼文，做法同上面的 HOST_ERA。A 版時間軸不再顯示 HOST_TIMELINE 裡「2019–2026」那一筆（B 版還在用）。
 export const HOST_ERA_SHOW = {
   id: "baodao",
-  years: "2019–2026",
-  title: "三立電視台 電視節目《寶島神很大》主持人",
+  years: "2019–2027", // Rice 2026-12-09 從「2019–2026」改的
+  // 這一塊取代 HOST_TIMELINE 裡年份是這個的那一筆（A 版時間軸不再顯示它；B 版還在用，年份沒改）
+  timelineYear: "2019–2026",
+  // 兩行是 Rice 2026-12-09 指定的排法（\n 會換行）：手機上原本斷成「…電視節目《／寶島神很大》主持人」，書名號被拆開
+  title: "三立電視台 電視節目\n《寶島神很大》主持人",
   intro:
     // Rice 2026-12-09 看過，文字照用，只要求第一句後面換行（第二句放在下面的 highlight）
     "《寶島神很大》是三立台灣台的民俗文化外景節目，曾甜擔任主持人，跟著節目到各地廟宇出外景。",
