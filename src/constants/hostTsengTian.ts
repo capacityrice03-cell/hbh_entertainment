@@ -273,6 +273,7 @@ export type EraPhoto = HostPhoto & {
 };
 
 export const HOST_ERA = {
+  id: "aov",
   years: "2020–2024",
   title: "傳說對決官方賽事主持人", // 草稿
   intro:
@@ -343,6 +344,71 @@ export const HOST_ERA = {
       label: "AIC 2024・越南胡志明市",
       quote: "回台灣感受寒冷倒數三天…在這之前 我們隊伍要先拿冠軍喔",
       href: "https://www.instagram.com/p/DEFAxs6vQqD/",
+    },
+  ] as EraPhoto[],
+};
+
+// 寶島神很大的區塊，接在傳說對決後面（Rice 2026-12-08 深夜：「寶島神很大的也可以一起挑」「這些足夠了 推上去」）。
+// 年份和標題是 Rice 給的（「2019-2026三立電視台 電視節目寶島神很大  主持人」，書名號是 AI 加的）。
+// 注意：她 2022-10-21 的貼文寫「我才剛進來兩年」，照這句推是 2020 年加入，跟「2019」差一年，待曾甜本人確認。
+// intro 是 AI 寫的草稿：民俗文化（她貼文「我們把民俗文化帶上金鐘舞台啦」）、金鐘獎（公視新聞網的第 57 屆得獎名單：生活風格節目獎 寶島神很大）。
+// 五則圖文都是她 2022 年 10 月的 IG 貼文，做法同上面的 HOST_ERA。A 版時間軸不再顯示 HOST_TIMELINE 裡「2019–2026」那一筆（B 版還在用）。
+export const HOST_ERA_SHOW = {
+  id: "baodao",
+  years: "2019–2026",
+  title: "三立電視台 電視節目《寶島神很大》主持人",
+  intro:
+    "《寶島神很大》是三立台灣台的民俗文化外景節目，曾甜擔任主持人，跟著節目到各地廟宇出外景。2022 年節目獲得第 57 屆金鐘獎生活風格節目獎。", // 草稿
+  photos: [
+    {
+      src: `${IMG}/era/baodao-temple-night.jpg`,
+      w: 1440,
+      h: 960,
+      alt: "曾甜穿紅色上衣，晚上站在廟前的噴水池邊",
+      date: "2022.10",
+      label: "金鐘獎入圍",
+      quote: "我寶島神很大我驕傲！ 今年金鐘我也要沾個光一起走紅毯",
+      href: "https://www.instagram.com/p/CjK77wiPv6b/",
+    },
+    {
+      src: `${IMG}/era/baodao-wrap.jpg`,
+      w: 960,
+      h: 1200,
+      alt: "曾甜穿黑色外套，手托著臉對鏡頭微笑",
+      date: "2022.10",
+      label: "外景收工",
+      quote: "終於收工回家",
+      href: "https://www.instagram.com/p/CjnBfPxPAgT/",
+    },
+    {
+      src: `${IMG}/era/baodao-golden-bell-team.jpg`,
+      w: 830,
+      h: 656,
+      alt: "曾甜和《寶島神很大》節目團隊走在第 57 屆金鐘獎的紅毯上",
+      date: "2022.10",
+      label: "第 57 屆金鐘獎・生活風格節目獎",
+      quote: "我們寶島神很大得金鐘啦…真的謝謝那些打下江山的前輩，也辛苦現在整個節目團隊",
+      href: "https://www.instagram.com/p/Cj-sN7IPk8m/",
+    },
+    {
+      src: `${IMG}/era/baodao-golden-bell-gown.jpg`,
+      w: 960,
+      h: 1200,
+      alt: "曾甜穿黑色禮服，站在金鐘獎的獎座裝置旁",
+      date: "2022.10",
+      label: "第 57 屆金鐘獎",
+      quote: "最近一直在穿典禮型禮服 這是昨日金鐘獎的扮相",
+      href: "https://www.instagram.com/p/CkA4Z4tvJtH/",
+    },
+    {
+      src: `${IMG}/era/baodao-cijin-tianhou.jpg`,
+      w: 1440,
+      h: 1080,
+      alt: "曾甜穿藍色上衣，晚上站在高雄旗津天后宮前",
+      date: "2022.10",
+      label: "外景・高雄旗津天后宮",
+      quote: "可愛ㄉ甜已經在旗津準備好 六日兩天超早起的硬仗了",
+      href: "https://www.instagram.com/p/CkQSGBBPNNk/",
     },
   ] as EraPhoto[],
 };

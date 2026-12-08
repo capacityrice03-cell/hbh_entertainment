@@ -15,7 +15,7 @@ import Stats from "@/components/host-resume/Stats";
 import Timeline from "@/components/host-resume/Timeline";
 import { notoSansTC } from "@/components/host-resume/fonts";
 import JsonLd from "@/components/seo/JsonLd";
-import { HOST, HOST_ERA, HOST_PATH, HOST_SAME_AS, HOST_TIMELINE } from "@/constants/hostTsengTian";
+import { HOST, HOST_ERA, HOST_ERA_SHOW, HOST_PATH, HOST_SAME_AS, HOST_TIMELINE } from "@/constants/hostTsengTian";
 import { SITE_URL, breadcrumbLd } from "@/constants/site";
 
 // 區塊涵蓋的年份：2020～2024。HOST_ERA.photos 有照片才用區塊取代這五年的逐年列表
@@ -86,8 +86,12 @@ export default function HostTsengTianPage() {
                 <Timeline entries={HOST_TIMELINE.filter((e) => startYear(e.year) > ERA_END)} />
               </div>
               <EraBand era={HOST_ERA} />
+              {/* 寶島神很大也是一個橫向區塊；時間軸裡同一筆（年份一樣）就不再顯示 */}
+              <EraBand era={HOST_ERA_SHOW} />
               <div className="mx-auto max-w-7xl px-5 lg:px-8">
-                <Timeline entries={HOST_TIMELINE.filter((e) => startYear(e.year) < ERA_START)} />
+                <Timeline
+                  entries={HOST_TIMELINE.filter((e) => startYear(e.year) < ERA_START && e.year !== HOST_ERA_SHOW.years)}
+                />
               </div>
             </>
           ) : (

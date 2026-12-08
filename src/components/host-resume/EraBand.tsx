@@ -9,19 +9,19 @@ import { Year } from "./Timeline";
 export default function EraBand({
   era,
 }: {
-  era: { years: string; title: string; intro: string; photos: readonly EraPhoto[] };
+  era: { id: string; years: string; title: string; intro: string; photos: readonly EraPhoto[] };
 }) {
   return (
-    <section aria-labelledby="era-title" className="py-10 lg:py-16">
+    <section id={`era-${era.id}`} aria-labelledby={`era-${era.id}-title`} className="py-10 lg:py-16">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <Reveal y={14}>
           <span className="sr-only">{era.years}</span>
           <Year year={era.years} />
         </Reveal>
         <Reveal className="mt-6 lg:mt-10 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-x-16">
-          <h2 id="era-title" className="font-stage text-2xl leading-snug text-balance text-stage-cream md:text-4xl md:leading-tight">
+          <h3 id={`era-${era.id}-title`} className="font-stage text-2xl leading-snug text-balance text-stage-cream md:text-4xl md:leading-tight">
             {era.title}
-          </h2>
+          </h3>
           <div className="mt-4 max-w-[38em] lg:mt-1">
             <p className="text-[15px] leading-[1.85] text-stage-cream/85 md:text-lg md:leading-[1.8]">{era.intro}</p>
           </div>
