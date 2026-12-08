@@ -125,12 +125,13 @@
     transform: rotate(-35deg) translateY(1.8%) scale(1.04);
     animation-timing-function: step-end;
   }
+  /* 右斜：--stage-right-fix 是手機版往左補回來的距離（照片在手機上往右移過，不補的話手會超出螢幕右邊；見 Hero.tsx） */
   82.171% {
-    transform: rotate(35deg) translateY(0%) scale(1);
+    transform: translateX(var(--stage-right-fix, 0px)) rotate(35deg) translateY(0%) scale(1);
     animation-timing-function: linear;
   }
   97.674% {
-    transform: rotate(35deg) translateY(1.8%) scale(1.04);
+    transform: translateX(var(--stage-right-fix, 0px)) rotate(35deg) translateY(1.8%) scale(1.04);
     animation-timing-function: step-end;
   }
   100% {
