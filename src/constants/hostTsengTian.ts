@@ -38,12 +38,15 @@ export const HOST = {
   } satisfies HostPhoto,
 } as const;
 
-// 結尾區用：LINE QR 圖和官網「聯絡我們」區是同一張（src/components/sections/Contact.tsx）；
+// 結尾區用：LINE QR 是 Rice 的 LINE（Rice 2026-12-08 深夜指定；原圖和加好友網址在雲端
+// 素材_claude03\素材_官網\素材_聯絡方式\「rice的line qrcode」），不再用官網「聯絡我們」區那張公司 LINE。
+// href 是同一個 LINE 的加好友網址：手機沒辦法掃自己螢幕上的 QR，所以 A 版的 QR 圖可以直接點。
 // 隱私權政策、服務條款的連結和字沿用官網頁尾（src/components/layout/Footer.tsx）。Email 用 SITE.contact.email。
 export const HOST_CONTACT_QR = {
-  src: "/images/line-qr-haobuhao.jpg",
+  src: `${IMG}/line-qr-rice.png`,
   alt: "LINE 加好友 QR Code",
   caption: "掃描加入 LINE",
+  href: "https://line.me/ti/p/pCq0Rt91QX",
 } as const;
 
 export const HOST_LEGAL_LINKS = [

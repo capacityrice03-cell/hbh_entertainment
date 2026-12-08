@@ -26,9 +26,16 @@ export default function Closing() {
           </div>
 
           <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3">
-            <div className="relative h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[14px] bg-white">
-              <Image src={HOST_CONTACT_QR.src} alt={HOST_CONTACT_QR.alt} fill sizes="112px" className="object-contain p-1.5" />
-            </div>
+            {/* QR 圖可以點：手機沒辦法掃自己螢幕上的 QR，點了直接開 LINE 加好友 */}
+            <a
+              href={HOST_CONTACT_QR.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative block h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[14px] bg-white"
+            >
+              {/* sizes 故意寫大一倍：QR 要夠清楚才掃得到，讓瀏覽器拿大一級的縮圖 */}
+              <Image src={HOST_CONTACT_QR.src} alt={HOST_CONTACT_QR.alt} fill sizes="256px" className="object-contain p-1.5" />
+            </a>
             <p className="text-sm text-stage-mute">{HOST_CONTACT_QR.caption}</p>
           </div>
         </div>
