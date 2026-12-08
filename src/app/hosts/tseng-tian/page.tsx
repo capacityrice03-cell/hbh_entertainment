@@ -1,5 +1,7 @@
-// 主持人履歷頁：曾甜。2026-12-08 Rice 決定「完全公開」：進選單、進 sitemap、開放搜尋引擎收錄。
-// 這個網址（/hosts/tseng-tian/）是正式網址；B 版（/hosts/tseng-tian-b/）內容相同，維持不收錄，避免兩頁互相干擾。
+// 主持人履歷頁：曾甜。還在調整，Rice 2026-12-08：「等到都做好了再上線也不遲，最終是要全公開的」。
+// 現在：不收錄（noindex）、不在選單、不在 sitemap，只有拿到網址的人看得到。
+// 公開時要做：拿掉下面的 robots、site.ts 的 NAV 和 sitemap.ts 把註解的那一行加回來。
+// 這個網址（/hosts/tseng-tian/）是正式網址；B 版（/hosts/tseng-tian-b/）是另一種設計，同一份文字。
 // 文字還是草稿，放在 src/constants/hostTsengTian.ts。還沒做：其他段落（企業與品牌活動、擅長類型、常見問題、完整經歷、影片）。
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: `${HOST.name}，${HOST.titles.join("、")}。`, // 草稿
   alternates: { canonical: HOST_PATH },
+  robots: { index: false }, // 調整期間不給搜尋引擎收錄，公開時拿掉
   ...shareMeta(TITLE, HOST_PATH),
 };
 
