@@ -54,7 +54,11 @@ export const metadata: Metadata = {
 const personLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE_URL}${HOST_PATH}#person`,
   name: HOST.name,
+  description: DESCRIPTION, // 「主持介紹」文字定稿後，改成跟介紹第一句同一句
+  // 只列她做過的（簡歷和頁面上都有對應的經歷）
+  knowsAbout: ["電競賽事主持", "活動主持", "電視節目主持", "記者會主持", "尾牙主持"],
   jobTitle: HOST.titles[0],
   url: `${SITE_URL}${HOST_PATH}`,
   image: `${SITE_URL}${HOST.photo.src}`,
@@ -70,7 +74,11 @@ export default function HostTsengTianPage() {
       <main id="main" className="flex-1">
         <Hero />
         <Stats />
-        <section className="overflow-x-clip bg-stage-ink py-16 md:py-28">
+        <section aria-labelledby="career-title" className="overflow-x-clip bg-stage-ink py-16 md:py-28">
+          {/* 給搜尋引擎和螢幕閱讀器的段落標題（畫面上不顯示）：時間軸每一筆是它底下的 H3 */}
+          <h2 id="career-title" className="sr-only">
+            主持資歷
+          </h2>
           {hasEra ? (
             <>
               {/* 2020–2024 改成橫向照片區塊：時間軸分成前後兩段，中間夾這個區塊 */}

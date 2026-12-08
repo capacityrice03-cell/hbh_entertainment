@@ -122,9 +122,9 @@ function EntryBody({ entry }: { entry: TimelineEntry }) {
           />
         )}
         <div className="p-6 md:p-10 lg:p-12">
-          <h2 className="font-stage text-xl leading-snug text-balance text-stage-cream md:text-4xl md:leading-tight">
+          <h3 className="font-stage text-xl leading-snug text-balance text-stage-cream md:text-4xl md:leading-tight">
             <TitleText text={title} />
-          </h2>
+          </h3>
           {intro && (
             <p className="mt-4 max-w-[38em] text-[15px] leading-[1.85] text-stage-cream/85 md:mt-6 md:text-lg md:leading-[1.8]">
               {intro}
@@ -163,9 +163,9 @@ function EntryBody({ entry }: { entry: TimelineEntry }) {
   // 沒有照片的年份：純文字，標題第一行對齊年份中心
   return (
     <div className="max-w-[860px] lg:pt-[25px]">
-      <h2 className="font-stage text-xl leading-tight text-balance text-stage-cream md:text-3xl">
+      <h3 className="font-stage text-xl leading-tight text-balance text-stage-cream md:text-3xl">
         <TitleText text={title} />
-      </h2>
+      </h3>
       {lines.length > 0 && (
         <div className="mt-2.5 space-y-1 text-[15px] leading-relaxed text-balance text-stage-mute md:text-lg">
           {lines.map((l) => (
