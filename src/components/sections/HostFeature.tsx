@@ -8,7 +8,7 @@ import { HOME_FEATURE as F } from "@/constants/hostTsengTian";
  * 首頁「曾甜特區」：整塊是一顆大按鈕（點了到曾甜頁）。
  * 外面的底沿用首頁淺色，裡面的框用曾甜頁的暖棕黑，像貼在首頁上的一張大貼紙。
  * 人物比框高：頭和手衝出上緣，下半身被下緣切掉（框外只有上方露出，所以只裁下緣）。
- * 層次（跟曾甜頁首圖一樣）：底「主持人」藝術字 → 人物（呼吸）→ 名字、按鈕句在最上層。
+ * 層次（跟曾甜頁首圖一樣）：底「活動/尾牙」橘色字 → 人物（彈動）→ 名字、按鈕句在最上層。
  * 動態：人物不左右搖，只做大小彈動（globals.css 的 .home-host-pulse；Rice 2026-12-09：「不用左右 就大小彈動引人注目」）。
  */
 export default function HostFeature() {
@@ -35,7 +35,7 @@ export default function HostFeature() {
               <Image src={F.bgDesktop.src} alt="" fill sizes="(min-width: 896px) 864px, 100vw" className="hidden object-cover md:block" />
             </span>
 
-            {/* 最下層：「主持人」橘色藝術字 */}
+            {/* 最下層：橘色「活動/尾牙」（滿黑體做成的圖） */}
             <Image
               src={F.role.src}
               alt=""
@@ -43,7 +43,7 @@ export default function HostFeature() {
               height={F.role.h}
               aria-hidden="true"
               sizes="(min-width: 768px) 280px, 150px"
-              className="absolute top-[46%] left-[6%] w-[32%] -rotate-6 md:top-[14%] md:right-[2%] md:left-auto md:w-[20%] md:rotate-6"
+              className="absolute top-[49%] left-[6%] w-[37%] -rotate-6 md:top-[15%] md:right-[2%] md:left-auto md:w-[21%] md:rotate-6"
             />
 
             {/* 人物：只裁下緣（clip-path 的上、左、右往外放很大）。圖往下多伸出一截，彈動縮小時下緣不會浮起來 */}
