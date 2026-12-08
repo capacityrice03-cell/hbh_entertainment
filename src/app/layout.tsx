@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
+import BackToTop from "@/components/ui/BackToTop";
 import { GA_ID, SEO, SHARE, SITE, SITE_URL, shareMeta } from "@/constants/site";
 
 const geistSans = Geist({
@@ -39,6 +40,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           跳到主要內容
         </a>
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        {/* 右下角「TOP」回到最上面按鈕：全站每一頁都有（Rice 2026-12-09：「全站標配(都有)」），提案簡報頁除外 */}
+        <BackToTop />
       </body>
       {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
     </html>

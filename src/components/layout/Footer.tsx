@@ -8,7 +8,7 @@ const LEGAL_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-navy py-8 text-center text-sm text-white/60">
+    <footer className="bg-brand-navy pt-8 pb-24 text-center text-sm text-white/60 md:pb-8">
       <p>
         © {SITE.name} {SITE.nameEn}
       </p>
