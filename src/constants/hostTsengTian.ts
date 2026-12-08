@@ -6,7 +6,7 @@ const IMG = "/images/hosts/tseng-tian";
 
 export type HostPhoto = { src: string; w: number; h: number; alt: string };
 
-export const HOST_PATH = "/hosts/tseng-tian/";
+export const HOST_PATH = "/sweety80419/";
 
 // 她本人的公開帳號和條目（2026-12-08 查證存在），給結構化資料的 sameAs 用
 export const HOST_SAME_AS = [

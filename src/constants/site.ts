@@ -91,8 +91,8 @@ export const NAV = [
   { label: "服務項目", href: "#services" },
   { label: "短影音", href: "#short-video" },
   { label: "實際案例", href: "#cases" },
-  // 主持人頁（/hosts/tseng-tian/）還在調整，Rice 2026-12-08 說「等到都做好了再上線」。做好後在這裡加回：
-  // { label: "活動主持人", href: "/hosts/tseng-tian/" },
+  // 主持人頁（/sweety80419/）還在調整，Rice 2026-12-08 說「等到都做好了再上線」。做好後在這裡加回：
+  // { label: "活動主持人", href: "/sweety80419/" },
   { label: "場域租借", href: "/venue/" },
 ] as const;
 

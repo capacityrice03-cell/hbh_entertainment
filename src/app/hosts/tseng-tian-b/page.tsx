@@ -1,4 +1,4 @@
-// 主持人履歷頁：曾甜，B 版「節目單」（預覽版，還沒上線，和 A 版 /hosts/tseng-tian/ 並排比較用）。
+// 主持人履歷頁：曾甜，B 版「節目單」（預覽版，還沒上線，和 A 版 /sweety80419/ 並排比較用）。
 // 上線前要做：選定 A 或 B 版後，拿掉另一版和右上角的「看 A 版」連結、拿掉下面的 robots noindex、
 // sitemap.ts 加這一頁和 UPDATED 日期、加 JsonLd（Person＋breadcrumbLd）、中文大標字型換成昭源宋體子集。
 // Rice 2026-12-08：這頁先乾淨呈現曾甜本人，不放好不好娛樂的 Logo、公司名、公司色，所以不用官網共用的頁首、聯絡區、頁尾；
@@ -46,7 +46,7 @@ export default function HostTsengTianBPage() {
     <div className={`${bodoni.variable} ${notoSerifTC.variable} relative flex flex-1 flex-col bg-stage-ink text-stage-cream`}>
       {/* 沒有頁首：只有右上角一個預覽用的小連結，切換 A／B 版給 Rice 比較，上線前拿掉 */}
       <Link
-        href="/hosts/tseng-tian/"
+        href="/sweety80419/"
         className="absolute top-4 right-5 z-20 text-xs tracking-wider text-stage-accent underline underline-offset-4 transition-colors hover:text-stage-cream lg:top-6 lg:right-8"
       >
         看 A 版
