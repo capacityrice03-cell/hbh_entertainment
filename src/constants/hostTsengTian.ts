@@ -154,7 +154,7 @@ export const HOST_SOCIALS = [
       person: `${IMG}/social-ig-person.png`,
       num: `${IMG}/social-ig-num.png`,
       icon: `${IMG}/social-ig-icon.png`,
-      iconOrigin: "12.12% 16.17%",
+      iconOrigin: "12.71% 16.94%",
       w: 1200,
       h: 900,
       alt: "曾甜 Instagram 帳號 sweety80419，追蹤 21.9萬",
