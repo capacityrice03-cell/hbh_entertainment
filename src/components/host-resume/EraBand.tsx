@@ -14,6 +14,8 @@ export default function EraBand({
     years: string;
     title: string;
     intro: string;
+    /** 介紹是一句一行的短句：放不下時只在逗號、空格換行 */
+    introKeepPhrases?: boolean;
     highlight?: string;
     /** 照片帶給螢幕閱讀器的名稱；沒給就用「年份 主持現場照片」 */
     photosLabel?: string;
@@ -37,7 +39,14 @@ export default function EraBand({
           </h3>
           <div className="mt-4 max-w-[38em] lg:mt-1">
             {/* 介紹裡的 \n 會換行 */}
-            <p className="text-[15px] leading-[1.85] whitespace-pre-line text-stage-cream/85 md:text-lg md:leading-[1.8]">{era.intro}</p>
+            {/* introKeepPhrases：介紹是一句一行的短句時用。放不下只在逗號、空格換行，不會把最後兩三個字（例：「APL。」）單獨甩到下一行 */}
+            <p
+              className={`text-[15px] leading-[1.85] whitespace-pre-line text-stage-cream/85 md:text-lg md:leading-[1.8] ${
+                era.introKeepPhrases ? "break-keep [overflow-wrap:anywhere]" : ""
+              }`}
+            >
+              {era.intro}
+            </p>
             {/* 要特別凸顯的一句（例：得獎）：另起一行、字大一級、橘色 */}
             {era.highlight && (
               <p className="mt-3 text-[17px] leading-relaxed font-medium text-balance text-stage-accent md:mt-4 md:text-[22px]">{era.highlight}</p>
