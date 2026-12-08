@@ -38,14 +38,20 @@ export default function Hero() {
           >
             {HOST.name}
           </h1>
-          <div
-            className="stage-rise mt-4 space-y-1 text-base leading-snug text-stage-mute md:mt-6 md:space-y-1.5 md:text-xl"
+          {/* 名字下面：五個半透明標籤（她做的事），不放整句頭銜 */}
+          <ul
+            className="stage-rise mt-4 flex flex-wrap gap-2 md:mt-6 md:gap-2.5"
             style={{ "--d": "0.35s" } as React.CSSProperties}
           >
-            {HOST.titles.map((t) => (
-              <p key={t}>{t}</p>
+            {HOST.tags.map((t) => (
+              <li
+                key={t}
+                className="rounded-full border border-stage-cream/20 bg-stage-cream/10 px-3.5 py-1.5 text-sm leading-none text-stage-cream/90 backdrop-blur-sm md:px-4 md:py-2 md:text-[15px]"
+              >
+                {t}
+              </li>
             ))}
-          </div>
+          </ul>
           <div className="stage-rise mt-6 md:mt-9" style={{ "--d": "0.5s" } as React.CSSProperties}>
             <a
               href="#contact"
