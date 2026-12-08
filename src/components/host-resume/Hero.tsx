@@ -17,7 +17,7 @@ export default function Hero() {
             height={HOST.photo.h}
             priority
             sizes="(min-width: 1024px) 820px, 100vw"
-            className="block h-auto w-full lg:w-[820px] lg:max-w-none"
+            className="stage-breathe block h-auto w-full lg:w-[820px] lg:max-w-none"
             style={{
               maskImage: FADE,
               WebkitMaskImage: FADE,

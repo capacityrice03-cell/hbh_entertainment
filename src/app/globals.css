@@ -82,6 +82,22 @@
 .stage-photo {
   animation: stage-photo 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+/* 主視覺照片的「呼吸」：進場後很慢地微微放大再縮回（Rice 2026-12-09：「首圖曾甜，可以微微的放大縮小呈現動態嗎」）。
+   加在 img 本身（不是外層）：img 用 mix-blend-mode 跟外層的底色混合，中間再包一層有 transform 的元素會讓混色失效。
+   要調幅度改 scale（現在放大 4%），要調快慢改秒數（現在 6 秒放大、6 秒縮回） */
+@keyframes stage-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+.stage-breathe {
+  transform-origin: 50% 45%;
+  animation: stage-breathe 6s ease-in-out 1.2s infinite alternate;
+  will-change: transform;
+}
 
 /* B 版主視覺的照片淡出邊緣：只在電腦版用（手機版照片裁成拱門，不需要淡出） */
 @media (min-width: 1024px) {
@@ -98,7 +114,8 @@
 /* 使用者設定「減少動態效果」：全部直接顯示、不動 */
 @media (prefers-reduced-motion: reduce) {
   .stage-rise,
-  .stage-photo {
+  .stage-photo,
+  .stage-breathe {
     animation: none;
   }
   [data-reveal] {
