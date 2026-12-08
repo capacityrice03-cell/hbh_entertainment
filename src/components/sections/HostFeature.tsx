@@ -14,7 +14,7 @@ import { HOME_FEATURE as F } from "@/constants/hostTsengTian";
 export default function HostFeature() {
   return (
     // overflow-x-clip：人物搖到最左最右也不會讓整頁左右捲動；上方不裁，人物才能衝出去
-    <section className="relative overflow-x-clip bg-brand-cream/60 pt-8 pb-16 md:pt-4 md:pb-24">
+    <section id="host" className="relative scroll-mt-24 overflow-x-clip bg-brand-cream/60 pt-8 pb-16 md:pt-4 md:pb-24">
       <div className="mx-auto max-w-4xl px-4">
         {/* 區塊標題：跟首頁其他區同一個樣式（Rice 2026-12-09：「上方要有一個這個設計：主持人，可以被曾甜蓋過」）。
             人物在標題上面一層，彈大時手會蓋到標題 */}
