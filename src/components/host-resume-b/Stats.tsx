@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { HOST_SOCIALS, HOST_STATS } from "@/constants/hostTsengTian";
 import CountUp from "@/components/host-resume/CountUp";
 import Reveal from "@/components/host-resume/Reveal";
@@ -44,19 +45,24 @@ export default function Stats() {
               ))}
             </ul>
           </div>
-          {/* 社群：先用一行真的文字（搜尋引擎讀得到）；之後會再加兩張設計圖 */}
-          <ul className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm md:mt-8">
+          {/* 社群：兩張設計圖，整張可點；圖下面一行真的文字（搜尋引擎讀得到） */}
+          <ul className="mx-auto mt-8 grid max-w-5xl gap-x-6 gap-y-5 text-sm sm:grid-cols-2 md:mt-12">
             {HOST_SOCIALS.map((s) => (
               <li key={s.platform}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-baseline gap-2 text-stage-mute transition-colors hover:text-stage-cream"
-                >
-                  <span className="font-bodoni text-base text-stage-accent italic">{s.platform}</span>
-                  <span>{s.name}</span>
-                  <span className="font-serifb text-stage-cream">{s.count}</span>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="group block">
+                  <Image
+                    src={s.card.src}
+                    alt={s.card.alt}
+                    width={s.card.w}
+                    height={s.card.h}
+                    sizes="(min-width: 1024px) 500px, (min-width: 640px) 50vw, 100vw"
+                    className="block h-auto w-full rounded-[6px] border border-stage-line"
+                  />
+                  <span className="mt-3 flex items-baseline justify-center gap-2 text-stage-mute transition-colors group-hover:text-stage-cream">
+                    <span className="font-bodoni text-base text-stage-accent italic">{s.platform}</span>
+                    <span>{s.name}</span>
+                    <span className="font-serifb text-stage-cream">{s.count}</span>
+                  </span>
                 </a>
               </li>
             ))}

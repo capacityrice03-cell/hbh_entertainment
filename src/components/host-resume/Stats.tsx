@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { HOST_SOCIALS, HOST_STATS } from "@/constants/hostTsengTian";
 import CountUp from "./CountUp";
 import Reveal from "./Reveal";
@@ -39,19 +40,24 @@ export default function Stats() {
               </li>
             ))}
           </ul>
-          {/* 社群：先用一行真的文字（搜尋引擎讀得到）；之後上面會再加兩張設計圖 */}
-          <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm md:mt-12">
+          {/* 社群：兩張設計圖，整張可點；圖下面一行真的文字（搜尋引擎讀得到） */}
+          <ul className="mt-8 grid max-w-5xl gap-x-6 gap-y-5 text-sm sm:grid-cols-2 md:mt-14">
             {HOST_SOCIALS.map((s) => (
               <li key={s.platform}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-baseline gap-2 text-stage-mute transition-colors hover:text-stage-cream"
-                >
-                  <span className="font-semibold tracking-wider text-stage-accent">{s.platform}</span>
-                  <span>{s.name}</span>
-                  <span className="font-semibold text-stage-cream">{s.count}</span>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="group block">
+                  <Image
+                    src={s.card.src}
+                    alt={s.card.alt}
+                    width={s.card.w}
+                    height={s.card.h}
+                    sizes="(min-width: 1024px) 500px, (min-width: 640px) 50vw, 100vw"
+                    className="block h-auto w-full rounded-[24px] md:rounded-[32px]"
+                  />
+                  <span className="mt-3 flex items-baseline gap-2 px-1 text-stage-mute transition-colors group-hover:text-stage-cream">
+                    <span className="font-semibold tracking-wider text-stage-accent">{s.platform}</span>
+                    <span>{s.name}</span>
+                    <span className="font-semibold text-stage-cream">{s.count}</span>
+                  </span>
                 </a>
               </li>
             ))}

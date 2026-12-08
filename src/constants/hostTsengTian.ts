@@ -57,9 +57,33 @@ export const HOST_STATS: readonly HostStat[] = [
 ];
 
 // 她的社群（Rice 2026-12-08 提供帳號和追蹤數；FB 是把分享短網址解析後的粉專正式網址）
+// card 是設計圖（去背照＋平台圖示＋手寫感數字）。追蹤數變了：改 count 和 alt，
+// 再照「素材\_claude工作\host-resume\social-cards\README.md」重出圖，覆蓋 public 裡同名的檔。
 export const HOST_SOCIALS = [
-  { platform: "IG", name: "sweety80419", count: "21.9萬", href: "https://www.instagram.com/sweety80419/" },
-  { platform: "FB", name: "曾甜粉絲頁", count: "54萬", href: "https://www.facebook.com/sweety56123/" },
+  {
+    platform: "IG",
+    name: "sweety80419",
+    count: "21.9萬",
+    href: "https://www.instagram.com/sweety80419/",
+    card: {
+      src: `${IMG}/social-ig-notext.png`,
+      w: 1200,
+      h: 900,
+      alt: "曾甜 Instagram 帳號 sweety80419，追蹤 21.9萬",
+    } satisfies HostPhoto,
+  },
+  {
+    platform: "FB",
+    name: "曾甜粉絲頁",
+    count: "54萬",
+    href: "https://www.facebook.com/sweety56123/",
+    card: {
+      src: `${IMG}/social-fb-notext.png`,
+      w: 1200,
+      h: 900,
+      alt: "曾甜 Facebook 粉絲專頁「曾甜粉絲頁」，追蹤 54萬",
+    } satisfies HostPhoto,
+  },
 ] as const;
 
 export type TimelineEntry = {
