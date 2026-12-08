@@ -68,16 +68,23 @@ export default function Stats() {
           </ul>
           {/* 邀約按鈕（Rice 2026-12-09：「fb曾甜粉絲頁 下方加一個按鈕 主持/活動 邀約洽詢 聯至最底下」）：點了捲到最下面的聯絡區 */}
           {/* 按鈕是一張小圖（Rice：「按鈕設計小顆的做成和上方風格相符的圖片吧」），字在圖裡，替代文字是同一句 */}
-          <a href="#contact" className="mt-6 block w-fit transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 md:mt-8">
-            <Image
-              src={HOST.ctaInquiryImage.src}
-              alt={HOST.ctaInquiry}
-              width={HOST.ctaInquiryImage.w}
-              height={HOST.ctaInquiryImage.h}
-              sizes="(min-width: 768px) 298px, 265px"
-              className="h-16 w-auto md:h-[72px]"
-            />
-          </a>
+          {/* 位置（Rice 2026-12-09：「這一個貼圖置中，網頁版另設置」）：手機在畫面正中間；
+              電腦、平板兩張圖並排時，放在兩張圖合起來的正中間下面（外層 max-w-5xl 跟上面兩張圖同寬） */}
+          <div className="max-w-5xl">
+            <a
+              href="#contact"
+              className="mx-auto mt-6 block w-fit transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 md:mt-8"
+            >
+              <Image
+                src={HOST.ctaInquiryImage.src}
+                alt={HOST.ctaInquiry}
+                width={HOST.ctaInquiryImage.w}
+                height={HOST.ctaInquiryImage.h}
+                sizes="(min-width: 768px) 298px, 265px"
+                className="h-16 w-auto md:h-[72px]"
+              />
+            </a>
+          </div>
         </Reveal>
       </div>
     </section>
