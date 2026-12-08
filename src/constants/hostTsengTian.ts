@@ -48,17 +48,41 @@ export const HOST_LEGAL_LINKS = [
 
 // 草稿
 // Rice 2026-12-08 晚定的字，逐字照用。notes 是旁邊的小字，每一項不會被拆開換行。
-export type HostStat = { value: number; suffix?: string; unit: string; label: string; notes?: readonly string[] };
-export const HOST_STATS: readonly HostStat[] = [
-  { value: 6, unit: "年", label: "傳說對決-官方賽事主持人！", notes: ["2020 年至今"] },
-  { value: 7, unit: "年", label: "電視節目 寶島神很大主持人" },
-  { value: 20, suffix: "+", unit: "場次", label: "傳說對決 海內外主持賽事與活動" },
-  { value: 4, unit: "屆", label: "國際賽", notes: ["APL 2023", "AIC 2024", "APL 2025", "APL 2026"] },
-];
+// Rice 2026-12-08 深夜再改：傳說對決的三個數字併成一整塊，共用一句小字；寶島神很大另外一塊。
+export type HostStat = { value: number; suffix?: string; unit: string };
+export const HOST_STATS_MAIN = {
+  items: [
+    { value: 6, unit: "年" },
+    { value: 20, suffix: "+", unit: "場次" },
+    { value: 4, unit: "屆國際賽" },
+  ] as readonly HostStat[],
+  // 逐字（含 20"-26" 的寫法，待 Rice 確認要不要改成 2020–2026）
+  label: "傳說對決-官方賽事主持人！20\"-26\"橫跨台灣、越南、泰國等海內外之賽事與活動",
+  // 每一項不會被拆開換行
+  notes: ["APL 2023", "AIC 2024", "APL 2025", "APL 2026"],
+} as const;
+export const HOST_STATS_SIDE = {
+  item: { value: 7, unit: "年" } as HostStat,
+  label: "電視節目 寶島神很大主持人",
+} as const;
 
 // 她的社群（Rice 2026-12-08 提供帳號和追蹤數；FB 是把分享短網址解析後的粉專正式網址）
-// card 是設計圖（去背照＋平台圖示＋手寫感數字）。追蹤數變了：改 count 和 alt，
+// card 是設計圖（去背照＋平台圖示＋手寫感數字）。追蹤數變了：改 count 和兩處 alt，
 // 再照「素材\_claude工作\host-resume\social-cards\README.md」重出圖，覆蓋 public 裡同名的檔。
+// layers 是同一張圖拆成三層（底、人物、數字和圖示），A 版用來做「人物彈入」；B 版用合好的 card。
+export type HostSocialLayers = {
+  base: string;
+  person: string;
+  num: string;
+  w: number;
+  h: number;
+  alt: string;
+  /** 人物從哪一邊進來：照片被裁切的那一邊 */
+  enter: "right" | "bottom";
+  /** 放大的基準點（CSS transform-origin），釘在被裁切的邊上 */
+  origin: string;
+};
+
 export const HOST_SOCIALS = [
   {
     platform: "IG",
@@ -71,6 +95,16 @@ export const HOST_SOCIALS = [
       h: 900,
       alt: "曾甜 Instagram 帳號 sweety80419，追蹤 21.9萬",
     } satisfies HostPhoto,
+    layers: {
+      base: `${IMG}/social-ig-base.png`,
+      person: `${IMG}/social-ig-person.png`,
+      num: `${IMG}/social-ig-num.png`,
+      w: 1200,
+      h: 900,
+      alt: "曾甜 Instagram 帳號 sweety80419，追蹤 21.9萬",
+      enter: "right",
+      origin: "100% 100%",
+    } satisfies HostSocialLayers,
   },
   {
     platform: "FB",
@@ -83,6 +117,16 @@ export const HOST_SOCIALS = [
       h: 900,
       alt: "曾甜 Facebook 粉絲專頁「曾甜粉絲頁」，追蹤 54萬",
     } satisfies HostPhoto,
+    layers: {
+      base: `${IMG}/social-fb-base.png`,
+      person: `${IMG}/social-fb-person.png`,
+      num: `${IMG}/social-fb-num.png`,
+      w: 1200,
+      h: 900,
+      alt: "曾甜 Facebook 粉絲專頁「曾甜粉絲頁」，追蹤 54萬",
+      enter: "bottom",
+      origin: "30% 100%",
+    } satisfies HostSocialLayers,
   },
 ] as const;
 
