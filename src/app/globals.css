@@ -132,6 +132,48 @@
   will-change: transform;
 }
 
+/* 邀約按鈕貼圖「主持/活動 邀約洽詢 ↓↓」的落下動態（Rice 2026-12-09：「做落下下墜的動態感」）。
+   一輪 2.8 秒，一直循環（下面的 % ＝ 秒數 ÷ 2.8）：
+      從上面 20px 掉下來（越掉越快）0.4 秒 → 落地壓扁一下 → 彈起 9px 再落下 → 小彈 3px 再落下（共約 1 秒）
+      → 停 0.8 秒 → 慢慢被提回上面 0.6 秒，接下一輪
+   壓扁、彈起都以貼圖底部中間為準（transform-origin 50% 100%），像掉在地上。
+   要調：掉下來的高度改 -20px（上面只有 24px 空間，再高會蓋到 FB 那行字），整體快慢改 2.8s。 */
+@keyframes stage-drop {
+  0% {
+    transform: translateY(-20px) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  15% {
+    transform: translateY(0) scale(1.05, 0.88);
+    animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+  }
+  26% {
+    transform: translateY(-9px) scale(0.99, 1.02);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  36% {
+    transform: translateY(0) scale(1.025, 0.95);
+    animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+  }
+  43% {
+    transform: translateY(-3px) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  50%,
+  78% {
+    transform: translateY(0) scale(1, 1);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: translateY(-20px) scale(1, 1);
+  }
+}
+.stage-drop {
+  transform-origin: 50% 100%;
+  animation: stage-drop 2.8s linear infinite;
+  will-change: transform;
+}
+
 /* B 版主視覺的照片淡出邊緣：只在電腦版用（手機版照片裁成拱門，不需要淡出） */
 @media (min-width: 1024px) {
   .stage-fade-lg {
@@ -148,7 +190,8 @@
 @media (prefers-reduced-motion: reduce) {
   .stage-rise,
   .stage-photo,
-  .stage-breathe {
+  .stage-breathe,
+  .stage-drop {
     animation: none;
   }
   [data-reveal] {
