@@ -38,8 +38,8 @@ export default function Hero() {
               width={HOST.roleImage.w}
               height={HOST.roleImage.h}
               priority
-              sizes="(min-width: 768px) 128px, 96px"
-              className="h-8 w-auto md:h-[2.75rem]"
+              sizes="(min-width: 768px) 160px, 128px"
+              className="h-10 w-auto md:h-[3.25rem]"
             />
           </p>
           <h1

@@ -18,9 +18,9 @@ export const HOST_SAME_AS = [
 
 export const HOST = {
   en: "HOST", // 草稿
-  // Rice 2026-12-08 深夜：HOST 旁邊加一個大一點、藝術字體的「主持人」（A 版），用 Rice 買的滿黑體做成去背圖片。
+  // Rice 2026-12-08 深夜：HOST 旁邊加一個大一點、藝術字體的「主持人」（A 版），做成去背圖片（不嵌字型）。先試過滿黑體，Rice：「跟曾甜兩個字太搶了」，改用細線手寫的辰宇落雁體（OFL）。
   // 換字型、換字：素材/_claude工作/host-resume/font/make_label_image.py（preview 看全部候選，build <代號> 出圖），再複製到 public。
-  roleImage: { src: `${IMG}/host-label.png`, w: 714, h: 238, alt: "主持人" } satisfies HostPhoto,
+  roleImage: { src: `${IMG}/host-label.png`, w: 597, h: 199, alt: "主持人" } satisfies HostPhoto,
   name: "曾甜", // 草稿
   titles: [
     "傳說對決職業聯賽官方主持人", // 草稿（她 IG 簡介原文）
