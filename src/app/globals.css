@@ -88,81 +88,85 @@
    → 快切太硬，改回呼吸感、秒數拉長：「呼吸感出現左-35度2秒，消失0.8秒，呼吸感出現右35度2秒，消失0.8秒，中呼吸感出現，
    拉大2秒拉小兩秒、拉大兩秒、拉小2秒、消失0.8秒，重複循環」「擋到字沒關係」。
    → 消失縮短：「消失改0.3秒」。
-   一輪 12.9 秒（下面的 % ＝ 秒數 ÷ 12.9），從回正那一段開始（一進頁面先看到正的她浮出來；一直循環，順序跟 Rice 講的一樣）：
-      0.0– 8.0 秒 回正 0 度：拉大 2 秒 → 拉小 2 秒 → 拉大 2 秒 → 拉小 2 秒（頭 0.5 秒浮出來、尾 0.5 秒淡掉）
+   → 左斜先改 -28 度（「原本的太倒了」），後來整段拿掉：「我要取消左-28度，改為0度的兩次+右35度兩次」
+     （右斜兩次＝跟正的一樣拉大拉小 2 次，Rice 2026-12-09 選的）。
+   一輪 16.6 秒（下面的 % ＝ 秒數 ÷ 16.6）：
+      0.0– 8.0 秒 正的 0 度：拉大 2 秒 → 拉小 2 秒 → 拉大 2 秒 → 拉小 2 秒（頭 0.5 秒浮出來、尾 0.5 秒淡掉）
       8.0– 8.3 秒 消失 0.3 秒
-      8.3–10.3 秒 左斜 -28 度出現 2 秒（Rice：「左改-28度，原本的太倒了」，原本 -35）（頭 0.5 秒浮出來、尾 0.5 秒淡掉；這 2 秒同時很慢地放大 4%，是我加的呼吸感）
-     10.3–10.6 秒 消失 0.3 秒
-     10.6–12.6 秒 右斜 35 度出現 2 秒（同上）
-     12.6–12.9 秒 消失 0.3 秒
+      8.3–16.3 秒 右斜 35 度：拉大 2 秒 → 拉小 2 秒 → 拉大 2 秒 → 拉小 2 秒（頭 0.5 秒浮出來、尾 0.5 秒淡掉）
+     16.3–16.6 秒 消失 0.3 秒
    旋轉的圓心在她的下半身（Rice：「曾甜下半部為圓心的概念，上述角度是從這開始看左-30度，右35度」）＝ transform-origin 50% 95%
    （照片正下方中間、她腰的位置），像不倒翁那樣上半身往左、往右倒。放大縮小還是以照片中心為準：圓心移到下面後，
-   放大會變成只往上長，所以放大時加 translateY 補回來（＝(放大倍數−1)×(95%−50%)：1.1 配 4.5%、1.04 配 1.8%；改放大幅度要一起改）。
+   放大會變成只往上長，所以放大時加 translateY 補回來（＝(放大倍數−1)×(95%−50%)：1.1 配 4.5%；改放大幅度要一起改）。
    拆成兩個動畫（位置大小一個、出現消失一個）：這樣拉大拉小可以用 ease-in-out，不會被淡入淡出的時間點切斷。
-   要調圓心改 transform-origin，要調角度改 -28deg／35deg，要調放大幅度改 1.1，要調整體快慢改 .stage-breathe 的兩個 12.9s（各段會等比例變）。
+   要調圓心改 transform-origin，要調角度改 35deg，要調放大幅度改 1.1，要調整體快慢改 .stage-breathe 的兩個 16.6s（各段會等比例變）。
    照片是去背的透明底圖（Rice：「要把曾甜做去背啦」），所以動的只有人，沒有一整塊照片底。 */
 /* 位置和大小（角度在看不見的時候換：step-end ＝ 停在原樣，到下一格才跳過去） */
 @keyframes stage-breathe-move {
   0%,
-  31.008% {
+  24.096% {
     transform: rotate(0deg) translateY(0%) scale(1);
     animation-timing-function: ease-in-out;
   }
-  15.504%,
-  46.512% {
+  12.048%,
+  36.145% {
     transform: rotate(0deg) translateY(4.5%) scale(1.1);
     animation-timing-function: ease-in-out;
   }
-  62.016% {
+  48.193% {
     transform: rotate(0deg) translateY(0%) scale(1);
     animation-timing-function: step-end;
   }
-  64.341% {
-    transform: rotate(-28deg) translateY(0%) scale(1);
-    animation-timing-function: linear;
-  }
-  79.845% {
-    transform: rotate(-28deg) translateY(1.8%) scale(1.04);
-    animation-timing-function: step-end;
-  }
   /* 右斜：--stage-right-fix 是手機版往左補回來的距離（照片在手機上往右移過，不補的話手會超出螢幕右邊；見 Hero.tsx） */
-  82.171% {
+  50%,
+  74.096% {
     transform: translateX(var(--stage-right-fix, 0px)) rotate(35deg) translateY(0%) scale(1);
-    animation-timing-function: linear;
+    animation-timing-function: ease-in-out;
   }
-  97.674% {
-    transform: translateX(var(--stage-right-fix, 0px)) rotate(35deg) translateY(1.8%) scale(1.04);
+  62.048%,
+  86.145% {
+    transform: translateX(var(--stage-right-fix, 0px)) rotate(35deg) translateY(4.5%) scale(1.1);
+    animation-timing-function: ease-in-out;
+  }
+  98.193% {
+    transform: translateX(var(--stage-right-fix, 0px)) rotate(35deg) translateY(0%) scale(1);
     animation-timing-function: step-end;
   }
   100% {
     transform: rotate(0deg) translateY(0%) scale(1);
   }
 }
-/* 出現和消失（每次 0.5 秒慢慢浮出來、0.5 秒慢慢淡掉） */
+/* 出現和消失。出現：一開始就是 0.85 的不透明度，0.5 秒內變成完全不透明（Rice：「淡入的時候會有一點沒蓋過字，會比較奇怪」
+   「淡入的不透明度起始值拉高」＝從 0 慢慢浮出來的時候，下層的「主持人」會透過半透明的人看得到；0.7 試過還是看得到「人」的筆畫）。
+   要調起始值改三個 0.85。
+   消失：最後 0.5 秒淡到 0，接著完全看不見 0.3 秒（step-end ＝ 停在 0，到下一格才跳成 0.85） */
 @keyframes stage-breathe-fade {
   0%,
-  62.016%,
-  64.341%,
-  79.845%,
-  82.171%,
-  97.674%,
-  100% {
-    opacity: 0;
+  50% {
+    opacity: 0.85;
+    animation-timing-function: ease-in-out;
   }
-  3.876%,
-  58.14%,
-  68.217%,
-  75.969%,
-  86.047%,
-  93.798% {
+  3.012%,
+  45.181%,
+  53.012%,
+  95.181% {
     opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  48.193%,
+  98.193% {
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+  100% {
+    opacity: 0.85;
   }
 }
 .stage-breathe {
   transform-origin: 50% 95%;
   animation:
-    stage-breathe-move 12.9s linear infinite,
-    stage-breathe-fade 12.9s ease-in-out infinite;
+    stage-breathe-move 16.6s linear infinite,
+    stage-breathe-fade 16.6s linear infinite;
   will-change: transform, opacity;
 }
 
