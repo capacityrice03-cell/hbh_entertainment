@@ -21,12 +21,14 @@ export default function HostFeature() {
           className="group relative block rounded-[2rem] outline-offset-8 focus-visible:outline-3 focus-visible:outline-brand-orange-ink"
         >
           <span className="relative block aspect-[15/9] -rotate-[1.5deg] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:rotate-0 md:aspect-[3/1] motion-reduce:transition-none">
-            {/* 框：暖棕黑底＋人物後面一個淡淡的圓 */}
+            {/* 框：暖棕黑底 */}
             <span
               aria-hidden="true"
               className="absolute inset-0 overflow-hidden rounded-[2rem] bg-stage-ink shadow-[0_18px_40px_-14px_rgba(18,14,12,0.55)] ring-1 ring-stage-cream/10"
             >
-              <span className="absolute top-[6%] right-[1%] aspect-square w-[62%] rounded-full bg-stage-ink-2 md:right-[14%] md:w-[44%]" />
+              {/* 底圖：紙質顆粒＋人物後面一塊手刷色塊（美編設計師畫的，手機、電腦各一張，圖裡沒有字） */}
+              <Image src={F.bgMobile.src} alt="" fill sizes="100vw" className="object-cover md:hidden" />
+              <Image src={F.bgDesktop.src} alt="" fill sizes="(min-width: 896px) 864px, 100vw" className="hidden object-cover md:block" />
             </span>
 
             {/* 最下層：「主持人」橘色藝術字 */}
@@ -37,7 +39,7 @@ export default function HostFeature() {
               height={F.role.h}
               aria-hidden="true"
               sizes="(min-width: 768px) 280px, 150px"
-              className="absolute top-[46%] left-[6%] w-[32%] -rotate-6 md:top-[14%] md:right-[3%] md:left-auto md:w-[21%] md:rotate-6"
+              className="absolute top-[46%] left-[6%] w-[32%] -rotate-6 md:top-[14%] md:right-[2%] md:left-auto md:w-[20%] md:rotate-6"
             />
 
             {/* 人物：只裁下緣（clip-path 的上、左、右往外放很大）。圖往下多伸出一截，彈動縮小時下緣不會浮起來 */}
@@ -72,7 +74,7 @@ export default function HostFeature() {
               height={F.cta.h}
               aria-hidden="true"
               sizes="(min-width: 768px) 300px, 210px"
-              className="absolute bottom-[8%] left-[5%] w-[43%] transition-transform duration-300 group-hover:translate-x-1 md:bottom-[12%] md:left-[6%] md:w-[30%]"
+              className="absolute bottom-[8%] left-[5%] w-[38%] transition-transform duration-300 group-hover:translate-x-1 md:bottom-[12%] md:left-[6%] md:w-[30%]"
             />
           </span>
         </Link>

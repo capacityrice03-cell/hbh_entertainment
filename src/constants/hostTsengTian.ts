@@ -595,4 +595,8 @@ export const HOME_FEATURE = {
   cta: { src: `${IMG}/home-cta.png`, w: 497, h: 117, alt: "看曾甜的主持經歷" } satisfies HostPhoto,
   // 「主持人」藝術字沿用曾甜頁的 host-label.png
   role: HOST.roleImage,
+  // 框的底圖（美編設計師用 PIL 畫的：紙質顆粒＋人物後面一塊手刷色塊 #261e19，圖裡沒有字）。
+  // 重畫：素材\_claude工作\host-resume\social-cards\make_home_deco.py
+  bgMobile: { src: `${IMG}/home-frame-bg-m.png`, w: 1095, h: 657, alt: "" } satisfies HostPhoto,
+  bgDesktop: { src: `${IMG}/home-frame-bg-d.png`, w: 1746, h: 582, alt: "" } satisfies HostPhoto,
 } as const;
