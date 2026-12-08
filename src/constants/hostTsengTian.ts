@@ -54,8 +54,12 @@ export const HOST = {
 // 素材_claude03\素材_官網\素材_聯絡方式\「rice的line qrcode」），不再用官網「聯絡我們」區那張公司 LINE。
 // href 是同一個 LINE 的加好友網址：手機沒辦法掃自己螢幕上的 QR，所以 A 版的 QR 圖可以直接點。
 // 隱私權政策、服務條款的連結和字沿用官網頁尾（src/components/layout/Footer.tsx）。Email 用 SITE.contact.email。
+// A 版另外有一張照頁面配色重畫的（Rice 2026-12-09：「那個qrcode你也能直接重製並配色吧？」）：styledSrc。
+// 內容是同一個加好友網址（從原圖讀出來再重新產生），米白底、深棕圓點；做完再讀一次確認內容一樣、縮到 112px 也讀得到。
+// 定位角不能改成橘色（縮小後讀不到）。重出圖：素材/_claude工作/host-resume/qr/make_qr.py。B 版還是用原圖 src。
 export const HOST_CONTACT_QR = {
   src: `${IMG}/line-qr-rice.png`,
+  styledSrc: `${IMG}/line-qr-rice-styled.png`,
   alt: "LINE 加好友 QR Code",
   caption: "掃描加入 LINE",
   href: "https://line.me/ti/p/pCq0Rt91QX",

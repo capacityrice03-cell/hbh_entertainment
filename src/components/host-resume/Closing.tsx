@@ -57,10 +57,11 @@ export default function Closing() {
               href={HOST_CONTACT_QR.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative block h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[14px] bg-white"
+              className="relative block h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[14px] bg-stage-cream"
             >
-              {/* sizes 故意寫大一倍：QR 要夠清楚才掃得到，讓瀏覽器拿大一級的縮圖 */}
-              <Image src={HOST_CONTACT_QR.src} alt={HOST_CONTACT_QR.alt} fill sizes="256px" className="object-contain p-1.5" />
+              {/* 照頁面配色重畫的 QR（米白底、深棕圓點），圖本身四周已經留白，所以不再加內距。
+                  sizes 故意寫大一倍：QR 要夠清楚才掃得到，讓瀏覽器拿大一級的縮圖 */}
+              <Image src={HOST_CONTACT_QR.styledSrc} alt={HOST_CONTACT_QR.alt} fill sizes="256px" className="object-contain" />
             </a>
             <p className="text-sm text-stage-mute">{HOST_CONTACT_QR.caption}</p>
           </div>
