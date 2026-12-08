@@ -4,7 +4,7 @@ import { HOST, HOST_COMPANY_LOGO, HOST_CONTACT_QR, HOST_LEGAL_LINKS } from "@/co
 import { SITE } from "@/constants/site";
 import Reveal from "./Reveal";
 
-/** A 版結尾區：同一個暖棕黑底，一條細線、一個標題、Email 和一小張 QR；公司資訊只有頁尾（Colophon）的一個 Logo */
+/** A 版結尾區：同一個暖棕黑底，一條細線、一個標題（後面接公司 Logo）、Email 和一小張 QR；公司資訊只有標題後面那個 Logo */
 export default function Closing() {
   const { email } = SITE.contact;
 
@@ -13,7 +13,21 @@ export default function Closing() {
       <Reveal className="mx-auto max-w-4xl border-t border-stage-line pt-10 md:pt-14">
         <div className="grid gap-9 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
           <div>
-            <h2 className="font-stage text-3xl leading-tight text-stage-cream md:text-[2.5rem]">{HOST.closingTitle}</h2>
+            {/* 標題後面接公司 Logo：比標題高一點、底部跟標題的字對齊，點了回官網首頁（Rice 2026-12-09）。
+                mb 是把 Logo 底部從行框底往上推到字的底部；很窄的手機放不下時 Logo 會掉到下一行 */}
+            <div className="flex flex-wrap items-end gap-x-3 gap-y-3 md:gap-x-6">
+              <h2 className="font-stage text-3xl leading-tight text-stage-cream md:text-[2.5rem]">{HOST.closingTitle}</h2>
+              <Link href={HOST_COMPANY_LOGO.href} className="mb-[5px] block shrink-0 transition-opacity hover:opacity-80 md:mb-[7px]">
+                <Image
+                  src={HOST_COMPANY_LOGO.src}
+                  alt={SITE.name}
+                  width={HOST_COMPANY_LOGO.w}
+                  height={HOST_COMPANY_LOGO.h}
+                  sizes="212px"
+                  className="h-12 w-auto max-w-none md:h-16"
+                />
+              </Link>
+            </div>
             {/* 她的身分一行小字，下面是合作項目：五個半透明標籤，每個兩個字、一樣寬、排一列 */}
             <p className="mt-3 text-sm tracking-wide text-stage-mute md:mt-4 md:text-base">{HOST.roles}</p>
             <ul className="mt-4 grid w-fit grid-cols-5 gap-1.5 md:mt-5 md:gap-2.5">
@@ -56,21 +70,10 @@ export default function Closing() {
   );
 }
 
-/** 頁尾：公司 Logo（置中、比 QR 小，點了回官網首頁），下面兩個很小、很淡的連結 */
+/** 頁尾：只有兩個很小、很淡的連結 */
 export function Colophon() {
   return (
     <footer className="bg-stage-ink pb-8 text-center text-xs text-stage-mute/80">
-      {/* Rice 2026-12-09：Logo 不要跟 QR 等大、也不要擺在一起（「不要等大，拆開放」）→ 獨立放在頁尾 */}
-      <Link href={HOST_COMPANY_LOGO.href} className="mx-auto mb-7 block w-fit transition-opacity hover:opacity-80 md:mb-8">
-        <Image
-          src={HOST_COMPANY_LOGO.src}
-          alt={SITE.name}
-          width={HOST_COMPANY_LOGO.w}
-          height={HOST_COMPANY_LOGO.h}
-          sizes="264px"
-          className="h-[72px] w-auto md:h-20"
-        />
-      </Link>
       <nav className="flex justify-center gap-5">
         {HOST_LEGAL_LINKS.map((l) => (
           <Link key={l.href} href={l.href} className="underline-offset-2 transition-colors hover:text-stage-cream hover:underline">
