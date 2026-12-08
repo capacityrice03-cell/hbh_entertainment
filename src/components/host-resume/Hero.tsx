@@ -11,8 +11,8 @@ export default function Hero() {
     <section className="relative overflow-clip bg-stage-ink">
       <div className="mx-auto grid max-w-7xl items-center px-5 pt-10 pb-10 md:pt-14 md:pb-16 lg:min-h-[min(100svh,50rem)] lg:grid-cols-12 lg:px-8 lg:py-16">
         {/* before：一塊比照片大的頁面底色。照片的黑底是靠 lighten 跟「這個外框裡的底色」混掉的，
-            照片轉斜、放大超出外框的地方沒有底色可以混，會露出一塊比較黑的角；所以把底色往外多鋪一圈（上下 40%、左右 15%） */}
-        <div className="stage-photo relative -mx-5 bg-stage-ink before:absolute before:-inset-x-[15%] before:-inset-y-[40%] before:bg-stage-ink before:content-[''] lg:order-2 lg:col-span-7 lg:mx-0 lg:justify-self-end">
+            照片轉斜、放大超出外框的地方沒有底色可以混，會露出一塊比較黑的角；所以把底色往外多鋪一圈（上下 50%、左右 32%；圓心在照片下緣，斜的時候上半部會甩到左右、下面兩個角會甩到下方） */}
+        <div className="stage-photo relative -mx-5 bg-stage-ink before:absolute before:-inset-x-[32%] before:-inset-y-[50%] before:bg-stage-ink before:content-[''] lg:order-2 lg:col-span-7 lg:mx-0 lg:justify-self-end">
           <Image
             src={HOST.photo.src}
             alt={HOST.photo.alt}

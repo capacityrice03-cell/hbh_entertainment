@@ -92,61 +92,64 @@
      1.75–2.75 秒 右斜 35 度出現 1 秒
      2.75–3.25 秒 消失 0.5 秒
      3.25–6.25 秒 回正 0 度 3 秒，線性地彈大彈小 2 次：每次 0.75 秒放大 → 0.75 秒縮回，中間不停
-   要調角度改 -30deg／35deg，要調放大幅度改 1.1，要調整體快慢改 .stage-breathe 的 6.25s（各段會等比例變）。
+   旋轉的圓心在她的下半身（Rice：「曾甜下半部為圓心的概念，上述角度是從這開始看左-30度，右35度」）＝ transform-origin 50% 95%
+   （照片正下方中間、她腰的位置），像不倒翁那樣上半身往左、往右倒。放大縮小還是以照片中心為準：圓心移到下面後，
+   放大會變成只往上長，所以放大時加 translateY(4.5%) 補回來（＝(1.1−1)×(95%−50%)；改放大幅度要一起改）。
+   要調圓心改 transform-origin，要調角度改 -30deg／35deg，要調放大幅度改 1.1，要調整體快慢改 .stage-breathe 的 6.25s（各段會等比例變）。
    加在 img 本身（不是外層）：img 用 mix-blend-mode 跟外層的底色混合，中間再包一層有 transform 的元素會讓混色失效。 */
 @keyframes stage-breathe {
   0% {
     opacity: 1;
-    transform: rotate(0deg) scale(1);
+    transform: translateY(0%) rotate(0deg) scale(1);
   }
   1.6% {
     opacity: 0;
-    transform: rotate(0deg) scale(1);
+    transform: translateY(0%) rotate(0deg) scale(1);
   }
   2.4% {
     opacity: 0;
-    transform: rotate(-30deg) scale(1);
+    transform: translateY(0%) rotate(-30deg) scale(1);
   }
   4%,
   20% {
     opacity: 1;
-    transform: rotate(-30deg) scale(1);
+    transform: translateY(0%) rotate(-30deg) scale(1);
   }
   21.6% {
     opacity: 0;
-    transform: rotate(-30deg) scale(1);
+    transform: translateY(0%) rotate(-30deg) scale(1);
   }
   26.4% {
     opacity: 0;
-    transform: rotate(35deg) scale(1);
+    transform: translateY(0%) rotate(35deg) scale(1);
   }
   28%,
   44% {
     opacity: 1;
-    transform: rotate(35deg) scale(1);
+    transform: translateY(0%) rotate(35deg) scale(1);
   }
   45.6% {
     opacity: 0;
-    transform: rotate(35deg) scale(1);
+    transform: translateY(0%) rotate(35deg) scale(1);
   }
   50.4% {
     opacity: 0;
-    transform: rotate(0deg) scale(1);
+    transform: translateY(0%) rotate(0deg) scale(1);
   }
   52%,
   76%,
   100% {
     opacity: 1;
-    transform: rotate(0deg) scale(1);
+    transform: translateY(0%) rotate(0deg) scale(1);
   }
   64%,
   88% {
     opacity: 1;
-    transform: rotate(0deg) scale(1.1);
+    transform: translateY(4.5%) rotate(0deg) scale(1.1);
   }
 }
 .stage-breathe {
-  transform-origin: 50% 50%;
+  transform-origin: 50% 95%;
   animation: stage-breathe 6.25s linear 1.2s infinite;
   will-change: transform, opacity;
 }
