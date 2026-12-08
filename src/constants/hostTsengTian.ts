@@ -452,12 +452,12 @@ export const HOST_ERA_SHOW = {
 // 換照片改 export_public.py 的對照表再跑一次。
 export const HOST_ERA_CHEER = {
   id: "cheer",
-  years: "2024–2026",
+  years: "2024–2027", // Rice 2026-12-09 從「2024–2026」改的（現在這一季是 2026-2027 球季）
   title: "福爾摩沙夢想家啦啦隊 Formosa Sexy 成員", // 草稿
   intro:
     "2024 年 10 月，曾甜加入 TPBL 福爾摩沙夢想家的啦啦隊 Formosa Sexy，背號 66，第一次以啦啦隊成員的身分站上職籃球場，主持工作之外，持續在台中主場應援。", // 草稿
   highlight: "2025–26 球季，夢想家拿下 TPBL 總冠軍。", // 草稿
-  photosLabel: "2024–2026 啦啦隊應援照片",
+  photosLabel: "2024–2027 啦啦隊應援照片",
   // 順序是新到舊（跟上面兩個區塊相反）：Rice 2026-12-09 指定三張要在「主要位置」
   // （po5zt-2、DZe6EG7AfTZ-4、DejMiAOgXSu-4），輪播一開始看到的就是最前面幾張，所以把最新的排最前面。
   photos: [
