@@ -29,8 +29,18 @@ export default function Hero() {
         </div>
 
         <div className="relative z-10 mt-2 lg:order-1 lg:col-span-5 lg:mt-0">
-          <p className="stage-rise text-xs font-semibold tracking-[0.2em] text-stage-accent md:text-sm" style={{ "--d": "0.1s" } as React.CSSProperties}>
-            {HOST.en}
+          {/* 「HOST」小字＋旁邊一個大一點的藝術字「主持人」。藝術字是去背圖片（買的字型只能當圖片用，不能當網頁字型），alt 是真的文字 */}
+          <p className="stage-rise flex items-center gap-3 text-stage-accent md:gap-4" style={{ "--d": "0.1s" } as React.CSSProperties}>
+            <span className="text-xs font-semibold tracking-[0.2em] md:text-sm">{HOST.en}</span>
+            <Image
+              src={HOST.roleImage.src}
+              alt={HOST.roleImage.alt}
+              width={HOST.roleImage.w}
+              height={HOST.roleImage.h}
+              priority
+              sizes="(min-width: 768px) 128px, 96px"
+              className="h-8 w-auto md:h-[2.75rem]"
+            />
           </p>
           <h1
             className="font-stage stage-rise mt-2 text-[clamp(3.5rem,13vw,8.5rem)] leading-[1.05] tracking-[0.04em] text-stage-cream md:mt-3"
