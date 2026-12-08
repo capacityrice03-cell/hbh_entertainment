@@ -65,8 +65,37 @@ function Photo({ img, className, sizes }: { img: HostPhoto; className?: string; 
   );
 }
 
+// 標題的換行（Rice 2026-12-08：手機上「第一次主持國際賽：傳／說對決 APL」斷在詞中間，「滑到就受不了」）：
+// 「：」後面一定換行；用「，」分開的每一段盡量不拆開，放不下才整段掉到下一行。
+// 窄螢幕整段放不下、一定要拆的時候，這些詞也不從中間斷（例：不會斷成「傳說／對決」「《寶島／神很大》」）。
+const KEEP_TOGETHER = /(傳說對決|《[^》]+》|總決賽|總冠軍賽|職業聯賽|國際賽|大巨蛋)/;
+
+function TitleText({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(?<=：)/).map((row) => (
+        <span key={row} className="block">
+          {row.split(/(?<=，)/).map((seg) => (
+            <span key={seg} className="inline-block">
+              {seg.split(KEEP_TOGETHER).map((part, i) =>
+                i % 2 === 1 ? (
+                  <span key={`${part}-${i}`} className="whitespace-nowrap">
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
+            </span>
+          ))}
+        </span>
+      ))}
+    </>
+  );
+}
+
 function EntryBody({ entry }: { entry: TimelineEntry }) {
-  const { title, lines, photos, video } = entry;
+  const { title, intro, lines, photos, video } = entry;
 
   // 有照片的年份：大圓角區塊，照片（或影片）貼齊上緣，文字在下方
   if (photos) {
@@ -84,7 +113,14 @@ function EntryBody({ entry }: { entry: TimelineEntry }) {
           />
         )}
         <div className="p-6 md:p-10 lg:p-12">
-          <h2 className="font-stage text-xl leading-snug text-balance text-stage-cream md:text-4xl md:leading-tight">{title}</h2>
+          <h2 className="font-stage text-xl leading-snug text-balance text-stage-cream md:text-4xl md:leading-tight">
+            <TitleText text={title} />
+          </h2>
+          {intro && (
+            <p className="mt-4 max-w-[38em] text-[15px] leading-[1.85] text-stage-cream/85 md:mt-6 md:text-lg md:leading-[1.8]">
+              {intro}
+            </p>
+          )}
           <div className="mt-4 space-y-1 text-[15px] leading-relaxed text-balance text-stage-mute md:mt-5 md:space-y-1.5 md:text-lg">
             {lines.map((l) => (
               <p key={l}>{l}</p>
@@ -118,7 +154,9 @@ function EntryBody({ entry }: { entry: TimelineEntry }) {
   // 沒有照片的年份：純文字，標題第一行對齊年份中心
   return (
     <div className="max-w-[860px] lg:pt-[25px]">
-      <h2 className="font-stage text-xl leading-tight text-balance text-stage-cream md:text-3xl">{title}</h2>
+      <h2 className="font-stage text-xl leading-tight text-balance text-stage-cream md:text-3xl">
+        <TitleText text={title} />
+      </h2>
       {lines.length > 0 && (
         <div className="mt-2.5 space-y-1 text-[15px] leading-relaxed text-balance text-stage-mute md:text-lg">
           {lines.map((l) => (
