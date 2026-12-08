@@ -39,7 +39,7 @@
 | `src/constants/proposalGolead2027.ts` | 提案簡報頁 `/proposal/golead-2027/`（宏力移動 2027 企劃書）的文字。頁面 `src/app/proposal/golead-2027/page.tsx`，換頁控制 `src/components/ui/DeckNav.tsx`，照片 `public/images/proposal/`。**不放進選單和 sitemap、設 noindex**，只給拿到網址的人看 |
 | `public/images/`、`public/videos/` | 圖片與影片，網頁裡用 `/images/xxx.jpg` 這種路徑引用 |
 
-`素材/` 資料夾（原始簡報、截圖）已加入 `.gitignore`，不會上傳。
+官網的原始素材（客戶照片、簡報、截圖、主持人履歷素材）統一放在素材中心 `D:\Projects\素材_forai\素材_官網\`，分層見 `D:\Projects\素材_forai\素材目錄.md`（Rice 2026-12-08，從本專案 `素材/` 搬過去）。本專案的 `素材/` 只留 AI 暫存區 `素材/_claude工作/`，已加入 `.gitignore`，不會上傳。
 
 ---
 

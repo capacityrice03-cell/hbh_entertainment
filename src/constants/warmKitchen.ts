@@ -1,5 +1,5 @@
 // 《暖廚家味 Taste of Love》代表作品專區
-// 資料來源：素材/素材_暖廚家味（圖片、連結.txt）與 https://warmlearning.com/
+// 資料來源：D:\Projects\素材_forai\素材_官網\客戶案例\暖廚家味（圖片、連結.txt）與 https://warmlearning.com/
 
 export const WARM = {
   website: "https://warmlearning.com/",

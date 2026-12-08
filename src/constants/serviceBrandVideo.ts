@@ -39,7 +39,7 @@ export const BRAND_VIDEO_ITEMS: { title: string; text: string; url?: string }[] 
   },
 ];
 
-// 服務方案與費用（負責人訂定的價格；市場行情原始整理在 素材/素材_給ai/短影音業界行情_整理.md）
+// 服務方案與費用（負責人訂定的價格；市場行情原始整理在 D:\Projects\素材_forai\素材_官網\參考資料\短影音業界行情_整理.md）
 // amount：放大顯示的金額（前面自動加「約」、後面加「元」）；unit：金額後面的「／月」這類小字
 // caseLink：選填，交付內容下方的實際案例按鈕
 export const MARKET_PRICES: {
