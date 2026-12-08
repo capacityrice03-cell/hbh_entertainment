@@ -99,75 +99,37 @@
    （照片正下方中間、她腰的位置），像不倒翁那樣上半身往左、往右倒。放大縮小還是以照片中心為準：圓心移到下面後，
    放大會變成只往上長，所以放大時加 translateY 補回來（＝(放大倍數−1)×(95%−50%)：1.1 配 4.5%；改放大幅度要一起改）。
    拆成兩個動畫（位置大小一個、出現消失一個）：這樣拉大拉小可以用 ease-in-out，不會被淡入淡出的時間點切斷。
-   要調圓心改 transform-origin，要調角度改 35deg，要調放大幅度改 1.1，要調整體快慢改 .stage-breathe 的兩個 16.6s（各段會等比例變）。
+   （以上是到 2026-12-09 上午為止的版本，留著當經過。）
+
+   → 現在的版本（Rice 2026-12-09）：「把消失的部份消失，改成放大縮小，固定底部的左右搖，底部中心為圓心的概念，維持這個呼吸感」
+   ＝消失整段拿掉，人一直都在；底部不動，上半身左右搖，同時拉大拉小。一輪 8 秒：
+      0–2 秒 往左搖、同時拉大 → 2–4 秒 回正、拉小 → 4–6 秒 往右搖、同時拉大 → 6–8 秒 回正、拉小
+   圓心在照片底部正中間（transform-origin 50% 100%）：搖和放大都從這一點出發，所以放大是往上長，底部不會動。
+   每一段都是 ease-in-out（慢慢起、慢慢停），維持原本「拉大 2 秒、拉小 2 秒」的呼吸節奏。
+   要調：搖的角度改 --stage-sway（現在 12 度，我定的），放大幅度改 --stage-grow（1.1＝放大 10%），整體快慢改 8s。
    照片是去背的透明底圖（Rice：「要把曾甜做去背啦」），所以動的只有人，沒有一整塊照片底。 */
-/* 位置和大小（角度在看不見的時候換：step-end ＝ 停在原樣，到下一格才跳過去） */
 @keyframes stage-breathe-move {
   0%,
-  24.096% {
-    transform: rotate(0deg) translateY(0%) scale(1);
-    animation-timing-function: ease-in-out;
-  }
-  12.048%,
-  36.145% {
-    transform: rotate(0deg) translateY(4.5%) scale(1.1);
-    animation-timing-function: ease-in-out;
-  }
-  48.193% {
-    transform: rotate(0deg) translateY(0%) scale(1);
-    animation-timing-function: step-end;
-  }
-  /* 右斜：--stage-right-fix 是手機版往左補回來的距離（照片在手機上往右移過，不補的話手會超出螢幕右邊；見 Hero.tsx） */
   50%,
-  74.096% {
-    transform: translateX(var(--stage-right-fix, 0px)) rotate(35deg) translateY(0%) scale(1);
-    animation-timing-function: ease-in-out;
-  }
-  62.048%,
-  86.145% {
-    transform: translateX(var(--stage-right-fix, 0px)) rotate(35deg) translateY(4.5%) scale(1.1);
-    animation-timing-function: ease-in-out;
-  }
-  98.193% {
-    transform: translateX(var(--stage-right-fix, 0px)) rotate(35deg) translateY(0%) scale(1);
-    animation-timing-function: step-end;
-  }
   100% {
-    transform: rotate(0deg) translateY(0%) scale(1);
-  }
-}
-/* 出現和消失。出現：一開始就是 0.85 的不透明度，0.5 秒內變成完全不透明（Rice：「淡入的時候會有一點沒蓋過字，會比較奇怪」
-   「淡入的不透明度起始值拉高」＝從 0 慢慢浮出來的時候，下層的「主持人」會透過半透明的人看得到；0.7 試過還是看得到「人」的筆畫）。
-   要調起始值改三個 0.85。
-   消失：最後 0.5 秒淡到 0，接著完全看不見 0.3 秒（step-end ＝ 停在 0，到下一格才跳成 0.85） */
-@keyframes stage-breathe-fade {
-  0%,
-  50% {
-    opacity: 0.85;
+    transform: rotate(0deg) scale(1);
     animation-timing-function: ease-in-out;
   }
-  3.012%,
-  45.181%,
-  53.012%,
-  95.181% {
-    opacity: 1;
+  25% {
+    transform: rotate(calc(var(--stage-sway) * -1)) scale(var(--stage-grow));
     animation-timing-function: ease-in-out;
   }
-  48.193%,
-  98.193% {
-    opacity: 0;
-    animation-timing-function: step-end;
-  }
-  100% {
-    opacity: 0.85;
+  75% {
+    transform: rotate(var(--stage-sway)) scale(var(--stage-grow));
+    animation-timing-function: ease-in-out;
   }
 }
 .stage-breathe {
-  transform-origin: 50% 95%;
-  animation:
-    stage-breathe-move 16.6s linear infinite,
-    stage-breathe-fade 16.6s linear infinite;
-  will-change: transform, opacity;
+  --stage-sway: 12deg;
+  --stage-grow: 1.1;
+  transform-origin: 50% 100%;
+  animation: stage-breathe-move 8s linear infinite;
+  will-change: transform;
 }
 
 /* B 版主視覺的照片淡出邊緣：只在電腦版用（手機版照片裁成拱門，不需要淡出） */
