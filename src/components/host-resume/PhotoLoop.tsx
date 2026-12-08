@@ -162,7 +162,8 @@ export default function PhotoLoop({ photos, label }: { photos: readonly EraPhoto
             const caption = (p.label || p.quote) && (
               <div className="mt-3 w-0 min-w-full px-1">
                 {/* break-keep：小標只在空格和間隔點換行，不把人名、賽事名拆成兩行；真的放不下才硬斷 */}
-                <p className="text-xs leading-snug break-keep [overflow-wrap:anywhere] text-stage-cream/90 md:text-sm">
+                {/* whitespace-pre-line：小標裡的 \n 會換行 */}
+                <p className="text-xs leading-snug break-keep whitespace-pre-line [overflow-wrap:anywhere] text-stage-cream/90 md:text-sm">
                   {p.date && <span className="mr-2 text-stage-mute tabular-nums">{p.date}</span>}
                   {p.label}
                 </p>
