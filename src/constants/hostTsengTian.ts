@@ -583,18 +583,22 @@ export const HOST_ERA_CHEER = {
 
 // 官網首頁「曾甜特區」（Rice 2026-12-09：「公司網站首頁開闢一區給曾甜，想要圖案超出按鈕框框的設計，加入呼吸感動態」）。
 // 整塊是一顆大按鈕，點了到曾甜頁。畫面上的字只有三組，全部做成圖片（不嵌字型），都是曾甜頁／選單原本就有的字，
-// 除了按鈕句「看曾甜的主持經歷」（預覽用，另兩版「認識曾甜」「主持邀約 找曾甜」讓 Rice 挑）。
+// 除了按鈕句「主持邀約 找曾甜」（Rice 2026-12-09 從三版裡選的；另兩版是「看曾甜的主持經歷」「認識曾甜」）。
 // 換字重出圖：素材/_claude工作/host-resume/social-cards/make_home_texts.py（改 NAME、CTA_WORDS），再把這裡的寬高改成腳本印出的數字。
 export const HOME_FEATURE = {
   href: HOST_PATH,
   // 螢幕閱讀器、Google 讀的連結文字（圖片內的字都在這句裡）：選單名稱「活動主持人」＋名字＋按鈕句
-  label: "曾甜，活動主持人：看曾甜的主持經歷",
+  label: "曾甜，活動主持人：主持邀約 找曾甜",
   // 去背人物：cut-silver（銀色服裝、雙手扶頭上的墨鏡），裁掉透明邊
   person: { src: `${IMG}/home-person.png`, w: 900, h: 1013, alt: "曾甜，雙手扶著頭上的墨鏡" } satisfies HostPhoto,
   name: { src: `${IMG}/home-name.png`, w: 569, h: 365, alt: "曾甜" } satisfies HostPhoto,
-  cta: { src: `${IMG}/home-cta.png`, w: 497, h: 117, alt: "看曾甜的主持經歷" } satisfies HostPhoto,
+  cta: { src: `${IMG}/home-cta.png`, w: 473, h: 114, alt: "主持邀約 找曾甜" } satisfies HostPhoto,
   // 「主持人」藝術字沿用曾甜頁的 host-label.png
   role: HOST.roleImage,
+  // 區塊上方的標題（首頁各區共用的樣式：小英文＋大標＋三色短線）。Rice 2026-12-09：「上方要有一個這個設計：主持人」。
+  // 英文小字「Host」取自曾甜頁的「HOST 主持人」（畫面上會顯示成大寫 HOST）；Rice 還沒確認英文用哪個
+  title: "主持人",
+  titleEn: "Host",
   // 框的底圖（美編設計師用 PIL 畫的：紙質顆粒＋人物後面一塊手刷色塊 #261e19，圖裡沒有字）。
   // 重畫：素材\_claude工作\host-resume\social-cards\make_home_deco.py
   bgMobile: { src: `${IMG}/home-frame-bg-m.png`, w: 1095, h: 657, alt: "" } satisfies HostPhoto,
