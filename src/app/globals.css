@@ -99,6 +99,46 @@
   will-change: transform;
 }
 
+/* 邀約按鈕貼圖的動態（Rice 2026-12-09：「中間的呼吸感太輕微沒效果，改為 左旋轉-35度(0.5秒）、右旋轉35度(0.5秒），
+   回中間0度(快切放大縮小3秒），然後循環」）。一輪 4 秒：
+   0–0.5 秒往左轉到 -35 度 → 0.5–1 秒往右轉到 35 度 → 1–4 秒回正，快速放大縮小 7 下（每下 0.4 秒，前 0.2 秒同時轉回 0 度）。
+   要調角度改 35deg，要調放大幅度改 1.18，要調快慢改 .stage-wiggle 的 4s（三段會等比例變） */
+@keyframes stage-wiggle {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  12.5% {
+    transform: rotate(-35deg) scale(1);
+  }
+  25% {
+    transform: rotate(35deg) scale(1);
+  }
+  30%,
+  40%,
+  50%,
+  60%,
+  70%,
+  80%,
+  90% {
+    transform: rotate(0deg) scale(1.18);
+  }
+  35%,
+  45%,
+  55%,
+  65%,
+  75%,
+  85%,
+  95%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+.stage-wiggle {
+  transform-origin: 50% 50%;
+  animation: stage-wiggle 4s ease-in-out 1.2s infinite;
+  will-change: transform;
+}
+
 /* B 版主視覺的照片淡出邊緣：只在電腦版用（手機版照片裁成拱門，不需要淡出） */
 @media (min-width: 1024px) {
   .stage-fade-lg {
@@ -115,7 +155,8 @@
 @media (prefers-reduced-motion: reduce) {
   .stage-rise,
   .stage-photo,
-  .stage-breathe {
+  .stage-breathe,
+  .stage-wiggle {
     animation: none;
   }
   [data-reveal] {
