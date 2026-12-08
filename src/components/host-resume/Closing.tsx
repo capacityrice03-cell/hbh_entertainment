@@ -14,12 +14,13 @@ export default function Closing() {
         <div className="grid gap-9 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
           <div>
             <h2 className="font-stage text-3xl leading-tight text-stage-cream md:text-[2.5rem]">{HOST.closingTitle}</h2>
-            {/* 合作項目：半透明標籤，每個一樣寬（寬度跟最長的那個），手機直排、電腦橫排，看起來整齊 */}
-            <ul className="mt-5 grid w-fit gap-2 md:mt-6 lg:grid-cols-3 lg:gap-2.5">
+            {/* 她的身分一行小字，下面是合作項目：五個半透明標籤，每個兩個字、一樣寬、排一列 */}
+            <p className="mt-3 text-sm tracking-wide text-stage-mute md:mt-4 md:text-base">{HOST.roles}</p>
+            <ul className="mt-4 grid w-fit grid-cols-5 gap-1.5 md:mt-5 md:gap-2.5">
               {HOST.tags.map((t) => (
                 <li
                   key={t}
-                  className="rounded-full border border-stage-cream/20 bg-stage-cream/10 px-4 py-2.5 text-center text-sm leading-none whitespace-nowrap text-stage-cream/90 backdrop-blur-sm md:text-[15px]"
+                  className="rounded-full border border-stage-cream/20 bg-stage-cream/10 px-3 py-2.5 text-center text-sm leading-none whitespace-nowrap text-stage-cream/90 backdrop-blur-sm md:px-5 md:text-[15px]"
                 >
                   {t}
                 </li>
