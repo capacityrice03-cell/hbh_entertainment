@@ -1,0 +1,39 @@
+import type { HostPhoto } from "@/constants/hostTsengTian";
+import PhotoLoop from "./PhotoLoop";
+import Reveal from "./Reveal";
+import { Year } from "./Timeline";
+
+// 時間軸中間的「一個時期」區塊（例：2020–2024 傳說對決）：年份＋標題＋介紹，下面是左右無限滑動的照片帶。
+// 照片帶左右貼到螢幕邊（不放在置中的容器裡）；文字照時間軸的容器寬度對齊。
+// 放在兩段 Timeline 中間：上一段的橘線尾端會淡出，下一段的橘線從它自己的第一個節點開始。
+export default function EraBand({
+  era,
+}: {
+  era: { years: string; title: string; intro: string; photos: readonly HostPhoto[] };
+}) {
+  return (
+    <section aria-labelledby="era-title" className="py-10 lg:py-16">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <Reveal y={14}>
+          <span className="sr-only">{era.years}</span>
+          <Year year={era.years} />
+        </Reveal>
+        <Reveal className="mt-6 lg:mt-10 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-x-16">
+          <h2 id="era-title" className="font-stage text-2xl leading-snug text-balance text-stage-cream md:text-4xl md:leading-tight">
+            {era.title}
+          </h2>
+          <div className="mt-4 max-w-[38em] lg:mt-1">
+            <p className="text-[15px] leading-[1.85] text-stage-cream/85 md:text-lg md:leading-[1.8]">{era.intro}</p>
+          </div>
+        </Reveal>
+      </div>
+
+      <Reveal className="mt-9 lg:mt-12">
+        <PhotoLoop photos={era.photos} label={`${era.years} 主持現場照片`} />
+        <div className="mx-auto mt-4 max-w-7xl px-5 lg:px-8">
+          <p className="text-xs text-stage-mute md:text-sm">← 左右滑動看更多 →</p>
+        </div>
+      </Reveal>
+    </section>
+  );
+}

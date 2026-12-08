@@ -2,7 +2,7 @@
 
 import { motion, useScroll } from "motion/react";
 import Image from "next/image";
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import type { HostPhoto, TimelineEntry } from "@/constants/hostTsengTian";
 import ClipVideo from "./ClipVideo";
 import Reveal from "./Reveal";
@@ -11,14 +11,23 @@ import Reveal from "./Reveal";
 // 電腦版：年份欄 260px | 線 64px | 內容；年份字高 88px，li 上方留 4rem → 年份中心在 4rem+44px
 // 手機版：線在最左（11px），年份在內容上方；年份字高 60px，li 上方留 3rem → 年份中心在 3rem+30px
 
-function Year({ year }: { year: string }) {
+export function Year({ year }: { year: string }) {
   return (
     <p
       aria-hidden="true"
       className="text-5xl leading-none font-semibold tracking-tight text-stage-cream tabular-nums lg:text-[5.5rem]"
     >
       <span className="text-stage-cream/30">{year.slice(0, 2)}</span>
-      {year.slice(2)}
+      {/* 年份區間（例：2019–2026）：電腦版年份欄只有 260px，放不下就在「–」後面換行 */}
+      {year
+        .slice(2)
+        .split(/(?<=–)/)
+        .map((part, i) => (
+          <Fragment key={part}>
+            {i > 0 && <wbr />}
+            {part}
+          </Fragment>
+        ))}
     </p>
   );
 }

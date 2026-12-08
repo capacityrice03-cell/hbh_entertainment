@@ -4,16 +4,26 @@
 // 這個網址（/sweety80419/）是正式網址；B 版（/hosts/tseng-tian-b/）是另一種設計，Rice 說留著，維持不收錄、不在選單，這頁不放連到 B 版的連結。
 // Rice 2026-12-08：這頁先乾淨呈現曾甜本人，不放好不好娛樂的 Logo、公司名、公司色，所以不用官網共用的頁首、聯絡區、頁尾；
 // 標題和分享卡片也不帶公司名（官網之後做一個區塊連結過來）。
-// 文字還是草稿，放在 src/constants/hostTsengTian.ts。還沒做：其他段落（企業與品牌活動、擅長類型、常見問題、完整經歷、影片）。
+// 文字還是草稿，放在 src/constants/hostTsengTian.ts。已做：過往主持經歷（History，資料在 hostTsengTianHistory.ts）。
+// 還沒做：數字區下面的「主持介紹」（一句定位＋幾段整段文字）、擅長類型、常見問題；2020–2024 橫式照片帶（EraBand）等 Rice 補照片才會出現。
 import type { Metadata } from "next";
 import Closing, { Colophon } from "@/components/host-resume/Closing";
+import EraBand from "@/components/host-resume/EraBand";
 import Hero from "@/components/host-resume/Hero";
+import History from "@/components/host-resume/History";
 import Stats from "@/components/host-resume/Stats";
 import Timeline from "@/components/host-resume/Timeline";
 import { notoSansTC } from "@/components/host-resume/fonts";
 import JsonLd from "@/components/seo/JsonLd";
-import { HOST, HOST_PATH, HOST_SAME_AS, HOST_TIMELINE } from "@/constants/hostTsengTian";
+import { HOST, HOST_ERA, HOST_PATH, HOST_SAME_AS, HOST_TIMELINE } from "@/constants/hostTsengTian";
 import { SITE_URL, breadcrumbLd } from "@/constants/site";
+
+// 區塊涵蓋的年份：2020～2024。HOST_ERA.photos 有照片才用區塊取代這五年的逐年列表
+const ERA_START = 2020;
+const ERA_END = 2024;
+const hasEra = HOST_ERA.photos.length > 0;
+// 年份可能是區間（例：「2019–2026」），用開始那一年判斷排在區塊前面還是後面
+const startYear = (year: string) => parseInt(year, 10);
 
 const TITLE = `${HOST.name}｜主持人`; // 草稿
 const DESCRIPTION = `${HOST.name}，${HOST.titles.join("、")}。`; // 草稿
@@ -61,10 +71,24 @@ export default function HostTsengTianPage() {
         <Hero />
         <Stats />
         <section className="overflow-x-clip bg-stage-ink py-16 md:py-28">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <Timeline entries={HOST_TIMELINE} />
-          </div>
+          {hasEra ? (
+            <>
+              {/* 2020–2024 改成橫向照片區塊：時間軸分成前後兩段，中間夾這個區塊 */}
+              <div className="mx-auto max-w-7xl px-5 lg:px-8">
+                <Timeline entries={HOST_TIMELINE.filter((e) => startYear(e.year) > ERA_END)} />
+              </div>
+              <EraBand era={HOST_ERA} />
+              <div className="mx-auto max-w-7xl px-5 lg:px-8">
+                <Timeline entries={HOST_TIMELINE.filter((e) => startYear(e.year) < ERA_START)} />
+              </div>
+            </>
+          ) : (
+            <div className="mx-auto max-w-7xl px-5 lg:px-8">
+              <Timeline entries={HOST_TIMELINE} />
+            </div>
+          )}
         </section>
+        <History />
         <Closing />
       </main>
 
