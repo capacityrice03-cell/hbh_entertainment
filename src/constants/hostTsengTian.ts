@@ -48,6 +48,15 @@ export const HOST = {
     h: 1045,
     alt: "曾甜戴著耳機麥克風，雙手在頭上比愛心",
   } satisfies HostPhoto,
+  // A 版首圖用的去背版（Rice 2026-12-09：「要把曾甜做去背啦」）：同一張照片、同樣大小，只留人物、背景透明，
+  // 所以左右斜、放大縮小時只有人在動，不會有一整塊照片底跟著轉。上面的 photo（有背景的原圖）留給分享預覽圖、結構化資料和 B 版用。
+  // 重做：素材/_claude工作/host-resume/cutouts/step3_hero_full.py
+  photoCut: {
+    src: `${IMG}/apl-2026-cut.png`,
+    w: 1567,
+    h: 1045,
+    alt: "曾甜戴著耳機麥克風，雙手在頭上比愛心",
+  } satisfies HostPhoto,
 } as const;
 
 // 結尾區用：LINE QR 是 Rice 的 LINE（Rice 2026-12-08 深夜指定；原圖和加好友網址在雲端
