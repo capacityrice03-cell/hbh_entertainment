@@ -7,7 +7,7 @@
 // 文字還是草稿，放在 src/constants/hostTsengTian.ts。已做：過往主持經歷（History，資料在 hostTsengTianHistory.ts）。
 // 還沒做：數字區下面的「主持介紹」（一句定位＋幾段整段文字）、擅長類型、常見問題；2020–2024 橫式照片帶（EraBand）等 Rice 補照片才會出現。
 import type { Metadata } from "next";
-import BackToTop from "@/components/host-resume/BackToTop";
+import BackToTop from "@/components/ui/BackToTop";
 import Closing, { Colophon } from "@/components/host-resume/Closing";
 import EraBand from "@/components/host-resume/EraBand";
 import Hero from "@/components/host-resume/Hero";
@@ -108,7 +108,7 @@ export default function HostTsengTianPage() {
       </main>
 
       <Colophon />
-      <BackToTop />
+      <BackToTop tone="stage" />
     </div>
   );
 }
