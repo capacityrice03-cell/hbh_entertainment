@@ -13,7 +13,7 @@ export default function Closing() {
       <Reveal className="mx-auto max-w-4xl border-t border-stage-line pt-10 md:pt-14">
         <div className="grid gap-9 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
           <div>
-            <h2 className="font-stage text-3xl leading-tight text-stage-cream md:text-[2.5rem]">{HOST.cta}</h2>
+            <h2 className="font-stage text-3xl leading-tight text-stage-cream md:text-[2.5rem]">{HOST.closingTitle}</h2>
             <p className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
               <span className="text-sm text-stage-mute">Email</span>
               <a
@@ -23,12 +23,6 @@ export default function Closing() {
                 {email}
               </a>
             </p>
-            <a
-              href={`mailto:${email}?subject=${encodeURIComponent("合作洽詢")}`}
-              className="mt-6 inline-block rounded-full bg-stage-accent px-6 py-2.5 text-sm font-semibold text-stage-ink transition-transform hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none"
-            >
-              寄信洽詢
-            </a>
           </div>
 
           <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3">

@@ -38,28 +38,22 @@ export default function Hero() {
           >
             {HOST.name}
           </h1>
-          {/* 名字下面：五個半透明標籤（她做的事），不放整句頭銜 */}
+          {/* 名字下面：半透明標籤（她做的事），每個都連到最下面的聯絡區；不放整句頭銜、不另外放邀約按鈕 */}
           <ul
             className="stage-rise mt-4 flex flex-wrap gap-2 md:mt-6 md:gap-2.5"
             style={{ "--d": "0.35s" } as React.CSSProperties}
           >
             {HOST.tags.map((t) => (
-              <li
-                key={t}
-                className="rounded-full border border-stage-cream/20 bg-stage-cream/10 px-3.5 py-1.5 text-sm leading-none text-stage-cream/90 backdrop-blur-sm md:px-4 md:py-2 md:text-[15px]"
-              >
-                {t}
+              <li key={t}>
+                <a
+                  href="#contact"
+                  className="block rounded-full border border-stage-cream/20 bg-stage-cream/10 px-3.5 py-2 text-sm leading-none text-stage-cream/90 backdrop-blur-sm transition-colors hover:border-stage-cream/40 hover:bg-stage-cream/20 hover:text-stage-cream md:px-4 md:py-2.5 md:text-[15px]"
+                >
+                  {t}
+                </a>
               </li>
             ))}
           </ul>
-          <div className="stage-rise mt-6 md:mt-9" style={{ "--d": "0.5s" } as React.CSSProperties}>
-            <a
-              href="#contact"
-              className="inline-block rounded-full bg-stage-accent px-6 py-2.5 text-sm font-semibold text-stage-ink transition-transform hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none md:px-8 md:py-3.5 md:text-base"
-            >
-              {HOST.cta}
-            </a>
-          </div>
         </div>
       </div>
     </section>
