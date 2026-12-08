@@ -12,9 +12,13 @@ export default function Closing() {
     <section id="contact" className="bg-stage-ink px-5 pt-6 pb-12 md:pt-10 md:pb-16 lg:px-8">
       <Reveal className="mx-auto max-w-4xl border-t border-stage-line pt-10 md:pt-14">
         {/* 手機、平板：左邊文字（標題後面接 Logo）、QR 在下面或右邊。
-            電腦（lg 以上）：三欄，左邊文字、正中間 Logo、右邊 QR（Rice 2026-12-09：「電腦版的變成logo應該要在中間，qrcode可以小一點」） */}
-        <div className="grid gap-9 md:grid-cols-[1fr_auto] md:items-end md:gap-16 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-6">
-          <div>
+            電腦（lg 以上）：三欄，左邊文字、中間 Logo、右邊 QR（Rice 2026-12-09：「電腦版的變成logo應該要在中間，qrcode可以小一點」）。
+            第一版把 Logo 放在整個區塊的正中央，Rice：「LOGO位置不對，左右間距 還有上下的平衡」→ 改成：
+            左右＝放在「左邊文字的右緣」和「QR 的左緣」正中間（兩邊空白一樣寬）；上下＝中心跟 QR 的中心同一條線。
+            做法：左欄寬度跟著內容（auto）、中間欄吃掉剩下的（1fr）Logo 在裡面置中；QR 和 Logo 都貼第一列的底，Logo 比 QR 矮 16px 所以往上墊 8px。
+            第二列只放「掃描加入 LINE」那行字（QR 那一塊在電腦版用 contents 拆開成兩個格子） */}
+        <div className="grid gap-9 md:grid-cols-[1fr_auto] md:items-end md:gap-16 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:grid-rows-[1fr_auto] lg:gap-x-0 lg:gap-y-3">
+          <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
             {/* 標題後面接公司 Logo（電腦版不顯示這個，改用中間那一欄的）：比標題高一點、底部跟標題的字對齊，點了回官網首頁。
                 mb 是把 Logo 底部從行框底往上推到字的底部；很窄的手機放不下時 Logo 會掉到下一行 */}
             <div className="flex flex-wrap items-end gap-x-3 gap-y-3 md:gap-x-6">
@@ -39,7 +43,7 @@ export default function Closing() {
               {HOST.tags.map((t) => (
                 <li
                   key={t}
-                  className="rounded-full border border-stage-cream/20 bg-stage-cream/10 px-3 py-2.5 text-center text-sm leading-none whitespace-nowrap text-stage-cream/90 backdrop-blur-sm md:px-5 md:text-[15px] lg:px-4"
+                  className="rounded-full border border-stage-cream/20 bg-stage-cream/10 px-3 py-2.5 text-center text-sm leading-none whitespace-nowrap text-stage-cream/90 backdrop-blur-sm md:px-5 md:text-[15px]"
                 >
                   {t}
                 </li>
@@ -56,10 +60,10 @@ export default function Closing() {
             </p>
           </div>
 
-          {/* 電腦版：Logo 放在正中間那一欄（左右兩欄一樣寬，所以它在整個區塊的正中央），上下置中 */}
+          {/* 電腦版的 Logo：在中間欄置中，底部貼第一列的底再往上墊 8px（中心對齊 QR 的中心） */}
           <Link
             href={HOST_COMPANY_LOGO.href}
-            className="hidden self-center transition-opacity hover:opacity-80 lg:block"
+            className="col-start-2 row-start-1 mb-2 hidden self-end justify-self-center transition-opacity hover:opacity-80 lg:block"
           >
             <Image
               src={HOST_COMPANY_LOGO.src}
@@ -71,19 +75,19 @@ export default function Closing() {
             />
           </Link>
 
-          <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3 lg:justify-self-end">
+          <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3 lg:contents">
             {/* QR 圖可以點：手機沒辦法掃自己螢幕上的 QR，點了直接開 LINE 加好友。電腦版小一點（96px） */}
             <a
               href={HOST_CONTACT_QR.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative block h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[14px] bg-stage-cream lg:h-24 lg:w-24 lg:rounded-xl"
+              className="relative block h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[14px] bg-stage-cream lg:col-start-3 lg:row-start-1 lg:h-24 lg:w-24 lg:self-end lg:rounded-xl"
             >
               {/* 照頁面配色重畫的 QR（米白底、深棕圓點），圖本身四周已經留白，所以不再加內距。
                   sizes 故意寫大一倍：QR 要夠清楚才掃得到，讓瀏覽器拿大一級的縮圖 */}
               <Image src={HOST_CONTACT_QR.styledSrc} alt={HOST_CONTACT_QR.alt} fill sizes="256px" className="object-contain" />
             </a>
-            <p className="text-sm text-stage-mute">{HOST_CONTACT_QR.caption}</p>
+            <p className="text-sm text-stage-mute lg:col-start-3 lg:row-start-2">{HOST_CONTACT_QR.caption}</p>
           </div>
         </div>
       </Reveal>
