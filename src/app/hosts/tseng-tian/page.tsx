@@ -1,6 +1,6 @@
-// 主持人履歷頁：曾甜（預覽版，還沒上線）。
-// 上線前要做：拿掉下面的 robots noindex、sitemap.ts 加這一頁和 UPDATED 日期、加 JsonLd（Person＋breadcrumbLd）、補齊其他段落。
-// 文字全部是草稿，放在 src/constants/hostTsengTian.ts。
+// 主持人履歷頁：曾甜。2026-12-08 Rice 決定「完全公開」：進選單、進 sitemap、開放搜尋引擎收錄。
+// 這個網址（/hosts/tseng-tian/）是正式網址；B 版（/hosts/tseng-tian-b/）內容相同，維持不收錄，避免兩頁互相干擾。
+// 文字還是草稿，放在 src/constants/hostTsengTian.ts。還沒做：其他段落（企業與品牌活動、擅長類型、常見問題、完整經歷、影片）。
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,9 +9,10 @@ import Stats from "@/components/host-resume/Stats";
 import Timeline from "@/components/host-resume/Timeline";
 import { notoSansTC } from "@/components/host-resume/fonts";
 import Footer from "@/components/layout/Footer";
+import JsonLd from "@/components/seo/JsonLd";
 import Contact from "@/components/sections/Contact";
-import { HOST, HOST_PATH, HOST_TIMELINE } from "@/constants/hostTsengTian";
-import { SITE, shareMeta } from "@/constants/site";
+import { HOST, HOST_PATH, HOST_SAME_AS, HOST_TIMELINE } from "@/constants/hostTsengTian";
+import { SITE, SITE_URL, breadcrumbLd, shareMeta } from "@/constants/site";
 
 const TITLE = `${HOST.name}｜主持人｜${SITE.name}`; // 草稿
 
@@ -19,13 +20,25 @@ export const metadata: Metadata = {
   title: TITLE,
   description: `${HOST.name}，${HOST.titles.join("、")}。`, // 草稿
   alternates: { canonical: HOST_PATH },
-  robots: { index: false }, // 預覽階段不給搜尋引擎收錄，上線前拿掉
   ...shareMeta(TITLE, HOST_PATH),
+};
+
+// 讓搜尋引擎確定「這個曾甜」是誰：連到她本人的 IG、維基條目、Wikidata
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: HOST.name,
+  jobTitle: HOST.titles[0],
+  url: `${SITE_URL}${HOST_PATH}`,
+  image: `${SITE_URL}${HOST.photo.src}`,
+  sameAs: HOST_SAME_AS,
 };
 
 export default function HostTsengTianPage() {
   return (
     <div className={`${notoSansTC.variable} flex flex-1 flex-col bg-stage-ink text-stage-cream`}>
+      <JsonLd data={breadcrumbLd(`主持人 ${HOST.name}`, HOST_PATH)} />
+      <JsonLd data={personLd} />
       {/* 這頁是深色底，官網原本的白色頁首會很突兀：只在這頁換成深色底＋白字 Logo */}
       <header className="border-b border-stage-line bg-stage-ink">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 lg:px-8">

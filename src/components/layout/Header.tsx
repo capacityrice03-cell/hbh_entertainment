@@ -23,19 +23,20 @@ export default function Header() {
           />
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        {/* 選單有 6 項：平板寬度（768 起）間距縮小、不換行，桌機才用原本的寬間距 */}
+        <nav className="hidden items-center gap-5 md:flex lg:gap-8">
           {NAV.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium tracking-wider text-ink transition-colors hover:text-brand-blue"
+              className="text-sm font-medium tracking-wider whitespace-nowrap text-ink transition-colors hover:text-brand-blue"
             >
               {item.label}
             </a>
           ))}
           <a
             href="#contact"
-            className="rounded-full bg-brand-navy px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-blue"
+            className="rounded-full bg-brand-navy px-5 py-2 text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-brand-blue"
           >
             洽詢合作
           </a>

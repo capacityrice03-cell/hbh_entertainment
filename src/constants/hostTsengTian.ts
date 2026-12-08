@@ -8,6 +8,13 @@ export type HostPhoto = { src: string; w: number; h: number; alt: string };
 
 export const HOST_PATH = "/hosts/tseng-tian/";
 
+// 她本人的公開帳號和條目（2026-12-08 查證存在），給結構化資料的 sameAs 用
+export const HOST_SAME_AS = [
+  "https://www.instagram.com/sweety80419/",
+  "https://zh.wikipedia.org/wiki/曾甜",
+  "https://www.wikidata.org/wiki/Q65060318",
+] as const;
+
 export const HOST = {
   en: "HOST", // 草稿
   name: "曾甜", // 草稿

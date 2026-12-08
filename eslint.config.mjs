@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 素材/ 是本機工作區（已 gitignore），裡面有截圖用的瀏覽器暫存檔和一次性腳本，不屬於網站程式
+    "素材/**",
   ]),
 ]);
 

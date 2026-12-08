@@ -37,6 +37,7 @@
 | `src/constants/warmKitchen.ts` | 代表作品《暖廚家味》專區 |
 | `src/constants/aiEvolution.ts` | 分頁 `/ai-social-evolution/`（AI 自動化社群：版型調整過程）的文字與圖片清單。頁面 `src/app/ai-social-evolution/page.tsx`，圖片 `public/images/ai-evolution/`；首頁社群區塊 FB 那排下面有按鈕連過去 |
 | `src/constants/proposalGolead2027.ts` | 提案簡報頁 `/proposal/golead-2027/`（宏力移動 2027 企劃書）的文字。頁面 `src/app/proposal/golead-2027/page.tsx`，換頁控制 `src/components/ui/DeckNav.tsx`，照片 `public/images/proposal/`。**不放進選單和 sitemap、設 noindex**，只給拿到網址的人看 |
+| `src/constants/hostTsengTian.ts` | 主持人履歷頁 `/hosts/tseng-tian/`（曾甜）的文字、照片清單、時間軸（新到舊）。頁面 `src/app/hosts/tseng-tian/page.tsx`，元件 `src/components/host-resume/`，照片 `public/images/hosts/tseng-tian/`。2026-12-08 起進選單（`site.ts` 的 `NAV`「活動主持人」）、進 sitemap、開放收錄；文字還是草稿。另有 B 版設計 `/hosts/tseng-tian-b/`（元件 `host-resume-b/`，同一份文字），**不收錄、不進 sitemap**，Rice 選定版本後移除其中一版 |
 | `public/images/`、`public/videos/` | 圖片與影片，網頁裡用 `/images/xxx.jpg` 這種路徑引用 |
 
 官網的原始素材（客戶照片、簡報、截圖、主持人履歷素材）統一放在素材中心 `D:\Projects\素材_forai\素材_官網\`，分層見 `D:\Projects\素材_forai\素材目錄.md`（Rice 2026-12-08，從本專案 `素材/` 搬過去）。本專案的 `素材/` 只留 AI 暫存區 `素材/_claude工作/`，已加入 `.gitignore`，不會上傳。

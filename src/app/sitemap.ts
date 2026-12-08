@@ -12,6 +12,7 @@ const UPDATED = {
   brandVideo: "2026-11-08",
   brandPlanning: "2026-11-24",
   aiEvolution: "2026-11-17",
+  hostTsengTian: "2026-12-08",
   works: "2026-11-01",
   privacy: "2026-10-27",
   terms: "2026-10-27",
@@ -28,6 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { url: `${SITE_URL}/services/brand-video/`, lastModified: UPDATED.brandVideo, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/services/brand-planning/`, lastModified: UPDATED.brandPlanning, changeFrequency: "monthly", priority: 0.8 },
+    // 主持人履歷頁（2026-12-08 Rice：完全公開）。B 版 /hosts/tseng-tian-b/ 不收錄，不放這裡
+    { url: `${SITE_URL}/hosts/tseng-tian/`, lastModified: UPDATED.hostTsengTian, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/ai-social-evolution/`, lastModified: UPDATED.aiEvolution, changeFrequency: "monthly", priority: 0.5 },
     // 作品集分頁先不導入（2026-11-08 Rice），要恢復把下一行註解拿掉
     // { url: `${SITE_URL}/works/`, lastModified: UPDATED.works, changeFrequency: "monthly", priority: 0.8 },
