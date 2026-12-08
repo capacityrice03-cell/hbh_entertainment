@@ -1,4 +1,4 @@
-import type { HostPhoto } from "@/constants/hostTsengTian";
+import type { EraPhoto } from "@/constants/hostTsengTian";
 import PhotoLoop from "./PhotoLoop";
 import Reveal from "./Reveal";
 import { Year } from "./Timeline";
@@ -9,7 +9,7 @@ import { Year } from "./Timeline";
 export default function EraBand({
   era,
 }: {
-  era: { years: string; title: string; intro: string; photos: readonly HostPhoto[] };
+  era: { years: string; title: string; intro: string; photos: readonly EraPhoto[] };
 }) {
   return (
     <section aria-labelledby="era-title" className="py-10 lg:py-16">

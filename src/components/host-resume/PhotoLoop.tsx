@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef } from "react";
-import type { HostPhoto } from "@/constants/hostTsengTian";
+import type { EraPhoto } from "@/constants/hostTsengTian";
 
 // 一排、左右無限循環的照片帶（做法抄自 ui/LoopingWall：整組重複 3 份，停在中間那份，
 // 滑到接近兩端就悄悄往回跳「一份的寬度」，畫面一模一樣）。
@@ -10,9 +10,9 @@ import type { HostPhoto } from "@/constants/hostTsengTian";
 // 3 份一開始就都在頁面裡（沒有洗牌，不用等瀏覽器端才補），所以預設位置（第 1 份開頭）和跳到中間那份看起來一樣，不會閃。
 // 照片只有 1 張時不循環。
 
-const HEIGHT = { base: 220, sm: 280, lg: 360 } as const;
+const HEIGHT = { base: 260, sm: 300, lg: 360 } as const;
 
-export default function PhotoLoop({ photos, label }: { photos: readonly HostPhoto[]; label: string }) {
+export default function PhotoLoop({ photos, label }: { photos: readonly EraPhoto[]; label: string }) {
   const scroller = useRef<HTMLUListElement>(null);
   const setWidth = useRef(0);
   const loop = photos.length > 1;
@@ -138,17 +138,15 @@ export default function PhotoLoop({ photos, label }: { photos: readonly HostPhot
           }
         }}
         data-photo-loop
-        className="flex cursor-grab gap-3 overflow-x-auto overscroll-x-contain pl-5 select-none [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-stage-accent md:gap-4 lg:pl-[max(2rem,calc((100vw_-_80rem)/2_+_2rem))] [&::-webkit-scrollbar]:hidden"
+        className="flex cursor-grab items-start gap-3 overflow-x-auto overscroll-x-contain pl-5 select-none [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-stage-accent md:gap-4 lg:pl-[max(2rem,calc((100vw_-_80rem)/2_+_2rem))] [&::-webkit-scrollbar]:hidden"
       >
         {copies.flatMap((c) =>
           photos.map((p) => {
             const r = p.w / p.h;
-            return (
-              <li
-                key={`${c}-${p.src}`}
-                aria-hidden={c !== 1 || undefined}
+            const photo = (
+              <div
                 style={{ aspectRatio: `${p.w} / ${p.h}` }}
-                className="relative h-[220px] shrink-0 overflow-hidden rounded-[22px] bg-stage-ink-2 sm:h-[280px] md:rounded-[28px] lg:h-[360px]"
+                className="relative h-[260px] overflow-hidden rounded-[22px] bg-stage-ink-2 sm:h-[300px] md:rounded-[28px] lg:h-[360px]"
               >
                 <Image
                   src={p.src}
@@ -158,6 +156,41 @@ export default function PhotoLoop({ photos, label }: { photos: readonly HostPhot
                   sizes={`(min-width: 1024px) ${Math.round(r * HEIGHT.lg)}px, (min-width: 640px) ${Math.round(r * HEIGHT.sm)}px, ${Math.round(r * HEIGHT.base)}px`}
                   className="pointer-events-none object-cover"
                 />
+              </div>
+            );
+            // 照片下面的圖說：年月＋賽事名稱，再一句她貼文的原話。寬度跟著照片（w-0 min-w-full：圖說不會把這一格撐寬）
+            const caption = (p.label || p.quote) && (
+              <div className="mt-3 w-0 min-w-full px-1">
+                <p className="text-xs leading-snug text-stage-cream/90 md:text-sm">
+                  {p.date && <span className="mr-2 text-stage-mute tabular-nums">{p.date}</span>}
+                  {p.label}
+                </p>
+                {p.quote && (
+                  <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-stage-mute md:text-[13px]">「{p.quote}」</p>
+                )}
+              </div>
+            );
+            return (
+              <li key={`${c}-${p.src}`} aria-hidden={c !== 1 || undefined} className="shrink-0">
+                {p.href ? (
+                  // 整格連到她的 IG 原貼文；重複的那兩份不給鍵盤停
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={c === 1 ? undefined : -1}
+                    draggable={false}
+                    className="block rounded-[22px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stage-accent md:rounded-[28px]"
+                  >
+                    {photo}
+                    {caption}
+                  </a>
+                ) : (
+                  <>
+                    {photo}
+                    {caption}
+                  </>
+                )}
               </li>
             );
           }),
@@ -172,7 +205,7 @@ export default function PhotoLoop({ photos, label }: { photos: readonly HostPhot
             type="button"
             onClick={(e) => step(e.currentTarget, dir)}
             aria-label={dir === -1 ? "往左看更多照片" : "往右看更多照片"}
-            className={`absolute top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-stage-cream/90 text-stage-ink transition-colors hover:bg-stage-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stage-accent sm:flex ${
+            className={`absolute top-[150px] hidden h-11 w-11 lg:top-[180px] -translate-y-1/2 items-center justify-center rounded-full bg-stage-cream/90 text-stage-ink transition-colors hover:bg-stage-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stage-accent sm:flex ${
               dir === -1 ? "left-3 lg:left-6" : "right-3 lg:right-6"
             }`}
           >

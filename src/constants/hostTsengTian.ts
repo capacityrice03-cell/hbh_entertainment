@@ -260,11 +260,89 @@ export const HOST_TIMELINE: readonly TimelineEntry[] = [
 // 2020–2024 的「橫跨多個國家」區塊（Rice 2026-12-08：左右無限滑動照片，文字濃縮主持經歷）。全部草稿。
 // photos 是空的 → 頁面照舊（時間軸裡逐年列出 2024～2020）；有照片 → 這五年改成這個區塊，時間軸只留 2026、2025 和 2019、2014。
 // 要補照片：往 photos 加 { src, w, h, alt }，照資料順序排列，建議 4 張以上（電腦寬螢幕才接得起來）。
+/** 照片帶的一格：只有照片，或「照片＋她 IG 貼文的一句話」 */
+export type EraPhoto = HostPhoto & {
+  /** 貼文年月，例：2023.07 */
+  date?: string;
+  /** 賽事名稱（我們加的） */
+  label?: string;
+  /** 她貼文裡的原句 */
+  quote?: string;
+  /** 原貼文網址 */
+  href?: string;
+};
+
 export const HOST_ERA = {
   years: "2020–2024",
   title: "傳說對決官方賽事主持人", // 草稿
   intro:
     "2020 年加入傳說對決職業聯賽主持，隔年站上夏季總決賽舞台。2023 年第一次主持國際賽，到泰國曼谷主持 APL；2024 年再到越南胡志明市主持 AIC。五年之間，主持的舞台從台灣延伸到泰國、越南。", // 草稿，Rice 還沒選
   // 這個區塊只放傳說對決（Rice：「這邊2020-2024只是將同一個項目綜合」）；同期其他場次列在最下面的「過往主持經歷」。
-  photos: [] as HostPhoto[], // 等 Rice 補 2020–2024 的照片
+  // Rice 2026-12-08 深夜：「只需要補充幾張精彩的圖文就好了，可以截圖包括文字，就做成輪播」。
+  // 來源是她 IG（@sweety80419）2022–2024 的六篇貼文：照片是貼文的第一張，quote 是她貼文裡的原句
+  // （只拿掉表情符號、主題標籤和中間幾行，沒有改字），label 是我們加的賽事名稱，href 連回原貼文。
+  // 沒有直接放 IG 畫面截圖：截圖會帶到別人的留言，而且文字變成圖片，搜尋引擎讀不到。
+  // 照片有主辦單位攝影師拍的，正式長期使用要請曾甜本人同意；2020、2021 還沒有照片。
+  photos: [
+    {
+      src: `${IMG}/era/gcs-2022-summer-stage.jpg`,
+      w: 1440,
+      h: 960,
+      alt: "曾甜穿白色禮服，靠在傳說對決 GCS 2022 夏季賽的獎盃旁",
+      date: "2022.10",
+      label: "GCS 夏季總冠軍賽",
+      quote: "謝謝傳說對決 第二次主持總冠軍賽",
+      href: "https://www.instagram.com/p/CjfKLeovd_m/",
+    },
+    {
+      src: `${IMG}/era/gcs-2022-summer-backdrop.jpg`,
+      w: 960,
+      h: 1200,
+      alt: "曾甜穿白色緞面禮服，站在活動背板前回頭",
+      date: "2022.10",
+      label: "GCS 夏季總冠軍賽",
+      quote: "2022傳說對決GCS夏季總冠軍賽 一切很美好",
+      href: "https://www.instagram.com/p/Cjh6u7PPD9H/",
+    },
+    {
+      src: `${IMG}/era/apl-2023-bangkok.jpg`, // 原圖左右有白邊，已裁掉
+      w: 801,
+      h: 1200,
+      alt: "曾甜穿白色平口禮服，在窗邊閉眼微笑",
+      date: "2023.07",
+      label: "APL 2023・泰國曼谷",
+      quote: "我現在人在泰國主持傳說對決 APL2023超級職業聯賽 順利的話 要待上長達25天",
+      href: "https://www.instagram.com/p/CuMl3IEvRu1/",
+    },
+    {
+      src: `${IMG}/era/gcs-2023-summer-stage.jpg`,
+      w: 1440,
+      h: 958,
+      alt: "曾甜在傳說對決 GCS 2023 夏季總冠軍賽舞台上拿著麥克風，旁邊是獎盃和另一位主持人",
+      date: "2023.10",
+      label: "GCS 夏季總冠軍賽",
+      quote: "傳說對決GCS夏季職業聯賽圓滿落幕…非常開心自己持續有機會站上大舞台",
+      href: "https://www.instagram.com/p/CyxIa_TvmMm/",
+    },
+    {
+      src: `${IMG}/era/gcs-2024-spring.jpg`,
+      w: 960,
+      h: 1200,
+      alt: "曾甜穿淺色紗裙禮服，站在傳說對決 GCS 總冠軍賽的場館裡",
+      date: "2024.05",
+      label: "GCS 春季總冠軍賽",
+      quote: "傳說對決GCS職業聯賽總冠軍賽 美照Part 1",
+      href: "https://www.instagram.com/p/C63JwZJvsrn/",
+    },
+    {
+      src: `${IMG}/era/aic-2024-vietnam.jpg`,
+      w: 960,
+      h: 1200,
+      alt: "曾甜穿黑色洋裝，站在越南胡志明市的街上",
+      date: "2024.12",
+      label: "AIC 2024・越南胡志明市",
+      quote: "回台灣感受寒冷倒數三天…在這之前 我們隊伍要先拿冠軍喔",
+      href: "https://www.instagram.com/p/DEFAxs6vQqD/",
+    },
+  ] as EraPhoto[],
 };
