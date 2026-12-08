@@ -23,7 +23,8 @@ export default function EraBand({
             {era.title}
           </h3>
           <div className="mt-4 max-w-[38em] lg:mt-1">
-            <p className="text-[15px] leading-[1.85] text-stage-cream/85 md:text-lg md:leading-[1.8]">{era.intro}</p>
+            {/* 介紹裡的 \n 會換行 */}
+            <p className="text-[15px] leading-[1.85] whitespace-pre-line text-stage-cream/85 md:text-lg md:leading-[1.8]">{era.intro}</p>
           </div>
         </Reveal>
       </div>
