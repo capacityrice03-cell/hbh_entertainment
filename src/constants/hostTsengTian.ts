@@ -583,16 +583,16 @@ export const HOST_ERA_CHEER = {
 
 // 官網首頁「曾甜特區」（Rice 2026-12-09：「公司網站首頁開闢一區給曾甜，想要圖案超出按鈕框框的設計，加入呼吸感動態」）。
 // 整塊是一顆大按鈕，點了到曾甜頁。畫面上的字只有三組，全部做成圖片（不嵌字型），都是曾甜頁／選單原本就有的字，
-// 除了按鈕句「主持邀約 找曾甜」（Rice 2026-12-09 從三版裡選的；另兩版是「看曾甜的主持經歷」「認識曾甜」）。
+// 除了按鈕句「主持邀約 敲曾甜」（Rice 2026-12-09 從三版裡選了「主持邀約 找曾甜」，同一天再改一個字：「改一個字 主持邀約 敲曾甜」；另兩版是「看曾甜的主持經歷」「認識曾甜」）。
 // 換字重出圖：素材/_claude工作/host-resume/social-cards/make_home_texts.py（改 NAME、CTA_WORDS），再把這裡的寬高改成腳本印出的數字。
 export const HOME_FEATURE = {
   href: HOST_PATH,
   // 螢幕閱讀器、Google 讀的連結文字（圖片內的字都在這句裡）：標題「主持人」＋名字＋「活動/尾牙」＋按鈕句，都是畫面上的字
-  label: "主持人 曾甜，活動/尾牙：主持邀約 找曾甜",
+  label: "主持人 曾甜，活動/尾牙：主持邀約 敲曾甜",
   // 去背人物：cut-silver（銀色服裝、雙手扶頭上的墨鏡），裁掉透明邊
   person: { src: `${IMG}/home-person.png`, w: 900, h: 1013, alt: "曾甜，雙手扶著頭上的墨鏡" } satisfies HostPhoto,
   name: { src: `${IMG}/home-name.png`, w: 569, h: 365, alt: "曾甜" } satisfies HostPhoto,
-  cta: { src: `${IMG}/home-cta.png`, w: 473, h: 114, alt: "主持邀約 找曾甜" } satisfies HostPhoto,
+  cta: { src: `${IMG}/home-cta.png`, w: 473, h: 114, alt: "主持邀約 敲曾甜" } satisfies HostPhoto,
   // 框裡橘色的那行字：原本沿用曾甜頁的「主持人」藝術字，上方加了標題「主持人」後重複，
   // Rice 2026-12-09：「改成 活動/尾牙 換個字體」→ 滿黑體（Rice 買的商用授權，可用在網站上的圖片，不可當 Webfont），做成去背圖。
   // 重出：素材/_claude工作/host-resume/social-cards/make_home_role.py（字型對照圖 shots-home/role-fonts-sheet.png；字型是 AI 挑的，Rice 還沒確認）
