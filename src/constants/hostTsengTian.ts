@@ -111,6 +111,15 @@ export const HOST_STATS_MAIN = {
   notesLabel: "國際賽",
   notes: ["APL 2023", "AIC 2024", "APL 2025", "APL 2026"],
 } as const;
+// 「主持介紹」區塊（A 版，接在數字區、社群圖、邀約按鈕下面）。
+// lead＝一句定位：Rice 2026-12-09 從三版裡選的 B，逐字。結構化資料 Person 的 description 用同一句。
+// keep＝畫面上換行時不能被拆開的詞（只影響斷行位置，不改字）。
+// 還沒做：下面三段以名字當主詞的介紹（草稿給 Rice 挑；尾牙、記者會的客戶名稱可以公開，Rice 2026-12-09）。
+export const HOST_INTRO = {
+  title: "主持介紹", // 畫面上不顯示，給搜尋引擎和螢幕閱讀器的段落標題
+  lead: "曾甜是活動主持人，主持尾牙、記者會、電競賽事與晚會，也是傳說對決官方賽事和三立《寶島神很大》的主持人。",
+  keep: ["活動主持人", "尾牙", "記者會", "電競賽事", "晚會", "傳說對決", "官方賽事", "《寶島神很大》", "主持人。"],
+} as const;
 export const HOST_STATS_SIDE = {
   item: { value: 7, unit: "年" } as HostStat,
   label: "電視節目 寶島神很大主持人",

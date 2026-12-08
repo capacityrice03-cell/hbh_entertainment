@@ -5,17 +5,28 @@
 // Rice 2026-12-08：這頁先乾淨呈現曾甜本人，不放好不好娛樂的 Logo、公司名、公司色，所以不用官網共用的頁首、聯絡區、頁尾；
 // 標題和分享卡片也不帶公司名（官網之後做一個區塊連結過來）。
 // 文字還是草稿，放在 src/constants/hostTsengTian.ts。已做：過往主持經歷（History，資料在 hostTsengTianHistory.ts）。
-// 還沒做：數字區下面的「主持介紹」（一句定位＋幾段整段文字）、擅長類型、常見問題；2020–2024 橫式照片帶（EraBand）等 Rice 補照片才會出現。
+// 「主持介紹」（Intro）：一句定位已放（Rice 2026-12-09 選 B）；下面三段介紹文字還沒定稿。
+// 還沒做：擅長類型、常見問題；2020–2024 橫式照片帶（EraBand）等 Rice 補照片才會出現。
 import type { Metadata } from "next";
 import Closing, { Colophon } from "@/components/host-resume/Closing";
 import EraBand from "@/components/host-resume/EraBand";
 import Hero from "@/components/host-resume/Hero";
 import History from "@/components/host-resume/History";
+import Intro from "@/components/host-resume/Intro";
 import Stats from "@/components/host-resume/Stats";
 import Timeline from "@/components/host-resume/Timeline";
 import { notoSansTC } from "@/components/host-resume/fonts";
 import JsonLd from "@/components/seo/JsonLd";
-import { HOST, HOST_ERA, HOST_ERA_CHEER, HOST_ERA_SHOW, HOST_PATH, HOST_SAME_AS, HOST_TIMELINE } from "@/constants/hostTsengTian";
+import {
+  HOST,
+  HOST_ERA,
+  HOST_ERA_CHEER,
+  HOST_ERA_SHOW,
+  HOST_INTRO,
+  HOST_PATH,
+  HOST_SAME_AS,
+  HOST_TIMELINE,
+} from "@/constants/hostTsengTian";
 import { SITE_URL, breadcrumbLd } from "@/constants/site";
 
 // 區塊涵蓋的年份：2020～2024。HOST_ERA.photos 有照片才用區塊取代這五年的逐年列表
@@ -56,7 +67,7 @@ const personLd = {
   "@type": "Person",
   "@id": `${SITE_URL}${HOST_PATH}#person`,
   name: HOST.name,
-  description: DESCRIPTION, // 「主持介紹」文字定稿後，改成跟介紹第一句同一句
+  description: HOST_INTRO.lead, // 跟頁面上「主持介紹」第一句同一句（Rice 2026-12-09 選的 B 版）
   // 只列她做過的（簡歷和頁面上都有對應的經歷）
   knowsAbout: ["電競賽事主持", "活動主持", "電視節目主持", "記者會主持", "尾牙主持"],
   jobTitle: HOST.titles[0],
@@ -74,6 +85,8 @@ export default function HostTsengTianPage() {
       <main id="main" className="flex-1">
         <Hero />
         <Stats />
+        {/* 主持介紹：一句定位（Rice 2026-12-09 選 B）；位置接在數字區、社群圖、邀約按鈕下面 */}
+        <Intro />
         <section aria-labelledby="career-title" className="overflow-x-clip bg-stage-ink py-16 md:py-28">
           {/* 給搜尋引擎和螢幕閱讀器的段落標題（畫面上不顯示）：時間軸每一筆是它底下的 H3 */}
           <h2 id="career-title" className="sr-only">
