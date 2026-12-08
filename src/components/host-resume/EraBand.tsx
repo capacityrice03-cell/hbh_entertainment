@@ -9,7 +9,7 @@ import { Year } from "./Timeline";
 export default function EraBand({
   era,
 }: {
-  era: { id: string; years: string; title: string; intro: string; photos: readonly EraPhoto[] };
+  era: { id: string; years: string; title: string; intro: string; highlight?: string; photos: readonly EraPhoto[] };
 }) {
   return (
     <section id={`era-${era.id}`} aria-labelledby={`era-${era.id}-title`} className="py-10 lg:py-16">
@@ -25,6 +25,10 @@ export default function EraBand({
           <div className="mt-4 max-w-[38em] lg:mt-1">
             {/* 介紹裡的 \n 會換行 */}
             <p className="text-[15px] leading-[1.85] whitespace-pre-line text-stage-cream/85 md:text-lg md:leading-[1.8]">{era.intro}</p>
+            {/* 要特別凸顯的一句（例：得獎）：另起一行、字大一級、橘色 */}
+            {era.highlight && (
+              <p className="mt-3 text-[17px] leading-relaxed font-medium text-balance text-stage-accent md:mt-4 md:text-[22px]">{era.highlight}</p>
+            )}
           </div>
         </Reveal>
       </div>
