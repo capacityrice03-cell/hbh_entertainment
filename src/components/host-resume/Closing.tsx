@@ -11,13 +11,18 @@ export default function Closing() {
   return (
     <section id="contact" className="bg-stage-ink px-5 pt-6 pb-12 md:pt-10 md:pb-16 lg:px-8">
       <Reveal className="mx-auto max-w-4xl border-t border-stage-line pt-10 md:pt-14">
-        <div className="grid gap-9 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
+        {/* 手機、平板：左邊文字（標題後面接 Logo）、QR 在下面或右邊。
+            電腦（lg 以上）：三欄，左邊文字、正中間 Logo、右邊 QR（Rice 2026-12-09：「電腦版的變成logo應該要在中間，qrcode可以小一點」） */}
+        <div className="grid gap-9 md:grid-cols-[1fr_auto] md:items-end md:gap-16 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-6">
           <div>
-            {/* 標題後面接公司 Logo：比標題高一點、底部跟標題的字對齊，點了回官網首頁（Rice 2026-12-09）。
+            {/* 標題後面接公司 Logo（電腦版不顯示這個，改用中間那一欄的）：比標題高一點、底部跟標題的字對齊，點了回官網首頁。
                 mb 是把 Logo 底部從行框底往上推到字的底部；很窄的手機放不下時 Logo 會掉到下一行 */}
             <div className="flex flex-wrap items-end gap-x-3 gap-y-3 md:gap-x-6">
               <h2 className="font-stage text-3xl leading-tight text-stage-cream md:text-[2.5rem]">{HOST.closingTitle}</h2>
-              <Link href={HOST_COMPANY_LOGO.href} className="mb-[5px] block shrink-0 transition-opacity hover:opacity-80 md:mb-[7px]">
+              <Link
+                href={HOST_COMPANY_LOGO.href}
+                className="mb-[5px] block shrink-0 transition-opacity hover:opacity-80 md:mb-[7px] lg:hidden"
+              >
                 <Image
                   src={HOST_COMPANY_LOGO.src}
                   alt={SITE.name}
@@ -34,7 +39,7 @@ export default function Closing() {
               {HOST.tags.map((t) => (
                 <li
                   key={t}
-                  className="rounded-full border border-stage-cream/20 bg-stage-cream/10 px-3 py-2.5 text-center text-sm leading-none whitespace-nowrap text-stage-cream/90 backdrop-blur-sm md:px-5 md:text-[15px]"
+                  className="rounded-full border border-stage-cream/20 bg-stage-cream/10 px-3 py-2.5 text-center text-sm leading-none whitespace-nowrap text-stage-cream/90 backdrop-blur-sm md:px-5 md:text-[15px] lg:px-4"
                 >
                   {t}
                 </li>
@@ -51,13 +56,28 @@ export default function Closing() {
             </p>
           </div>
 
-          <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3">
-            {/* QR 圖可以點：手機沒辦法掃自己螢幕上的 QR，點了直接開 LINE 加好友 */}
+          {/* 電腦版：Logo 放在正中間那一欄（左右兩欄一樣寬，所以它在整個區塊的正中央），上下置中 */}
+          <Link
+            href={HOST_COMPANY_LOGO.href}
+            className="hidden self-center transition-opacity hover:opacity-80 lg:block"
+          >
+            <Image
+              src={HOST_COMPANY_LOGO.src}
+              alt={SITE.name}
+              width={HOST_COMPANY_LOGO.w}
+              height={HOST_COMPANY_LOGO.h}
+              sizes="264px"
+              className="h-20 w-auto max-w-none"
+            />
+          </Link>
+
+          <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3 lg:justify-self-end">
+            {/* QR 圖可以點：手機沒辦法掃自己螢幕上的 QR，點了直接開 LINE 加好友。電腦版小一點（96px） */}
             <a
               href={HOST_CONTACT_QR.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative block h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[14px] bg-stage-cream"
+              className="relative block h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[14px] bg-stage-cream lg:h-24 lg:w-24 lg:rounded-xl"
             >
               {/* 照頁面配色重畫的 QR（米白底、深棕圓點），圖本身四周已經留白，所以不再加內距。
                   sizes 故意寫大一倍：QR 要夠清楚才掃得到，讓瀏覽器拿大一級的縮圖 */}
