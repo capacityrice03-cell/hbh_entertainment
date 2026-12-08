@@ -14,7 +14,7 @@ function Year({ year }: { year: string }) {
   return (
     <p
       aria-hidden="true"
-      className="text-6xl leading-none font-semibold tracking-tight text-stage-cream tabular-nums lg:text-[5.5rem]"
+      className="text-5xl leading-none font-semibold tracking-tight text-stage-cream tabular-nums lg:text-[5.5rem]"
     >
       <span className="text-stage-cream/30">{year.slice(0, 2)}</span>
       {year.slice(2)}
@@ -76,9 +76,9 @@ function EntryBody({ entry }: { entry: TimelineEntry }) {
           sizes="(min-width: 1280px) 860px, (min-width: 1024px) 60vw, 90vw"
           className="aspect-[3/2] object-cover"
         />
-        <div className="p-7 md:p-10 lg:p-12">
-          <h2 className="font-stage text-2xl leading-snug text-balance text-stage-cream md:text-4xl md:leading-tight">{title}</h2>
-          <div className="mt-5 space-y-1.5 text-base leading-relaxed text-balance text-stage-mute md:text-lg">
+        <div className="p-6 md:p-10 lg:p-12">
+          <h2 className="font-stage text-xl leading-snug text-balance text-stage-cream md:text-4xl md:leading-tight">{title}</h2>
+          <div className="mt-4 space-y-1 text-[15px] leading-relaxed text-balance text-stage-mute md:mt-5 md:space-y-1.5 md:text-lg">
             {lines.map((l) => (
               <p key={l}>{l}</p>
             ))}
@@ -103,9 +103,9 @@ function EntryBody({ entry }: { entry: TimelineEntry }) {
   // 沒有照片的年份：純文字，標題第一行對齊年份中心
   return (
     <div className="max-w-[860px] lg:pt-[25px]">
-      <h2 className="font-stage text-2xl leading-tight text-balance text-stage-cream md:text-3xl">{title}</h2>
+      <h2 className="font-stage text-xl leading-tight text-balance text-stage-cream md:text-3xl">{title}</h2>
       {lines.length > 0 && (
-        <div className="mt-3 space-y-1 text-base leading-relaxed text-balance text-stage-mute md:text-lg">
+        <div className="mt-2.5 space-y-1 text-[15px] leading-relaxed text-balance text-stage-mute md:text-lg">
           {lines.map((l) => (
             <p key={l}>{l}</p>
           ))}
@@ -125,7 +125,7 @@ export default function Timeline({ entries }: { entries: readonly TimelineEntry[
       {/* 脊線：1px 底線＋2px 橘色進度線；尾端漸隱 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[calc(3rem+30px)] bottom-0 left-[11px] z-0 w-[2px] -translate-x-1/2 lg:top-[calc(4rem+44px)] lg:left-[292px]"
+        className="pointer-events-none absolute top-[calc(2.5rem+24px)] bottom-0 left-[11px] z-0 w-[2px] -translate-x-1/2 lg:top-[calc(4rem+44px)] lg:left-[292px]"
         style={{
           maskImage: "linear-gradient(to bottom, #000 calc(100% - 4rem), transparent)",
           WebkitMaskImage: "linear-gradient(to bottom, #000 calc(100% - 4rem), transparent)",
@@ -139,12 +139,12 @@ export default function Timeline({ entries }: { entries: readonly TimelineEntry[
         {entries.map((entry) => (
           <li
             key={entry.year}
-            className="relative py-12 pl-9 lg:grid lg:grid-cols-[260px_64px_minmax(0,1fr)] lg:py-16 lg:pl-0"
+            className="relative py-10 pl-9 lg:grid lg:grid-cols-[260px_64px_minmax(0,1fr)] lg:py-16 lg:pl-0"
           >
             {/* 節點：垂直位置對齊年份的中心 */}
             <span
               aria-hidden="true"
-              className="absolute top-[calc(3rem+30px)] left-[11px] z-10 -translate-x-1/2 -translate-y-1/2 lg:top-[calc(4rem+44px)] lg:left-[292px]"
+              className="absolute top-[calc(2.5rem+24px)] left-[11px] z-10 -translate-x-1/2 -translate-y-1/2 lg:top-[calc(4rem+44px)] lg:left-[292px]"
             >
               <Node major={Boolean(entry.photos)} />
             </span>

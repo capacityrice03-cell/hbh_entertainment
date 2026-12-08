@@ -11,6 +11,7 @@ export const HOST_PATH = "/hosts/tseng-tian/";
 // 她本人的公開帳號和條目（2026-12-08 查證存在），給結構化資料的 sameAs 用
 export const HOST_SAME_AS = [
   "https://www.instagram.com/sweety80419/",
+  "https://www.facebook.com/sweety56123/",
   "https://zh.wikipedia.org/wiki/曾甜",
   "https://www.wikidata.org/wiki/Q65060318",
 ] as const;
@@ -21,6 +22,7 @@ export const HOST = {
   titles: [
     "傳說對決職業聯賽官方主持人", // 草稿（她 IG 簡介原文）
     "三立台灣台《寶島神很大》主持人", // 草稿
+    "夢想家啦啦隊 Formosa Sexy", // Rice 2026-12-08 選的寫法（她 IG 簡介有這一項）
   ],
   cta: "邀約主持", // 草稿
   photo: {
@@ -31,11 +33,33 @@ export const HOST = {
   } satisfies HostPhoto,
 } as const;
 
+// 結尾區用：LINE QR 圖和官網「聯絡我們」區是同一張（src/components/sections/Contact.tsx）；
+// 隱私權政策、服務條款的連結和字沿用官網頁尾（src/components/layout/Footer.tsx）。Email 用 SITE.contact.email。
+export const HOST_CONTACT_QR = {
+  src: "/images/line-qr-haobuhao.jpg",
+  alt: "LINE 加好友 QR Code",
+  caption: "掃描加入 LINE",
+} as const;
+
+export const HOST_LEGAL_LINKS = [
+  { label: "隱私權政策", href: "/privacy/" },
+  { label: "服務條款", href: "/terms/" },
+] as const;
+
 // 草稿
-export const HOST_STATS = [
-  { value: 6, unit: "年", label: "傳說對決官方賽事主持，2020 年至今" },
-  { value: 21, unit: "場", label: "傳說對決賽事與活動" },
-  { value: 4, unit: "屆", label: "國際賽：APL 2023、AIC 2024、APL 2025、APL 2026" },
+// Rice 2026-12-08 晚定的字，逐字照用。notes 是旁邊的小字，每一項不會被拆開換行。
+export type HostStat = { value: number; suffix?: string; unit: string; label: string; notes?: readonly string[] };
+export const HOST_STATS: readonly HostStat[] = [
+  { value: 6, unit: "年", label: "傳說對決-官方賽事主持人！", notes: ["2020 年至今"] },
+  { value: 7, unit: "年", label: "電視節目 寶島神很大主持人" },
+  { value: 20, suffix: "+", unit: "場次", label: "傳說對決 海內外主持賽事與活動" },
+  { value: 4, unit: "屆", label: "國際賽", notes: ["APL 2023", "AIC 2024", "APL 2025", "APL 2026"] },
+];
+
+// 她的社群（Rice 2026-12-08 提供帳號和追蹤數；FB 是把分享短網址解析後的粉專正式網址）
+export const HOST_SOCIALS = [
+  { platform: "IG", name: "sweety80419", count: "21.9萬", href: "https://www.instagram.com/sweety80419/" },
+  { platform: "FB", name: "曾甜粉絲頁", count: "54萬", href: "https://www.facebook.com/sweety56123/" },
 ] as const;
 
 export type TimelineEntry = {

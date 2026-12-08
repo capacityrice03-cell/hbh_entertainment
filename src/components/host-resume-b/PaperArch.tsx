@@ -26,7 +26,7 @@ const ARCHES = [
 
 export default function PaperArch() {
   return (
-    <section className="relative z-10 -mt-12 rounded-t-[56px] bg-stage-paper pt-20 pb-24 md:-mt-24 md:rounded-t-[120px] md:pt-32 md:pb-36">
+    <section className="relative z-10 -mt-12 rounded-t-[56px] bg-stage-paper pt-20 pb-14 md:-mt-24 md:rounded-t-[120px] md:pt-32 md:pb-20">
       <div className="mx-auto flex max-w-4xl flex-col items-center gap-10 px-5 md:flex-row md:items-start md:justify-center md:gap-20 lg:px-8">
         {ARCHES.map((a, i) => (
           <Curtain

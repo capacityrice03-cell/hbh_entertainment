@@ -19,7 +19,7 @@ function Year({ year }: { year: string }) {
   return (
     <p
       aria-hidden="true"
-      className="font-bodoni text-[3.75rem] leading-none font-normal tracking-tight text-stage-cream lg:text-[6.5rem]"
+      className="font-bodoni text-[3rem] leading-none font-normal tracking-tight text-stage-cream lg:text-[6.5rem]"
     >
       <span className="text-stage-cream/30">{year.slice(0, 2)}</span>
       {year.slice(2)}
@@ -73,13 +73,13 @@ function Photo({ img, sizes }: { img: HostPhoto; sizes: string }) {
 function EntryText({ entry }: { entry: TimelineEntry }) {
   return (
     <div className="max-w-[46rem] lg:pt-[33px]">
-      <h2 className="font-serifb text-2xl leading-snug text-balance text-stage-cream md:text-3xl md:leading-tight lg:text-[2rem]">
+      <h2 className="font-serifb text-xl leading-snug text-balance text-stage-cream md:text-3xl md:leading-tight lg:text-[2rem]">
         {entry.title}
       </h2>
       {entry.lines.length > 0 && (
-        <ul className="mt-6 max-w-[34rem]">
+        <ul className="mt-5 max-w-[34rem] md:mt-6">
           {entry.lines.map((l) => (
-            <li key={l} className="border-t border-stage-line py-3 text-base leading-relaxed text-stage-mute">
+            <li key={l} className="border-t border-stage-line py-2.5 text-[15px] leading-relaxed text-stage-mute md:py-3 md:text-base">
               {l}
             </li>
           ))}
@@ -134,7 +134,7 @@ export default function Timeline({ entries }: { entries: readonly TimelineEntry[
       {/* 脊線：1px 底線＋2px 橘色進度線；尾端漸隱 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[calc(3rem+30px)] bottom-0 left-[11px] z-0 w-[2px] -translate-x-1/2 lg:top-[calc(4rem+52px)] lg:left-[332px]"
+        className="pointer-events-none absolute top-[calc(2.5rem+24px)] bottom-0 left-[11px] z-0 w-[2px] -translate-x-1/2 lg:top-[calc(4rem+52px)] lg:left-[332px]"
         style={{
           maskImage: "linear-gradient(to bottom, #000 calc(100% - 4rem), transparent)",
           WebkitMaskImage: "linear-gradient(to bottom, #000 calc(100% - 4rem), transparent)",
@@ -148,12 +148,12 @@ export default function Timeline({ entries }: { entries: readonly TimelineEntry[
         {entries.map((entry, i) => (
           <li
             key={entry.year}
-            className="relative py-12 pl-9 lg:grid lg:grid-cols-[300px_64px_minmax(0,1fr)] lg:py-16 lg:pl-0"
+            className="relative py-10 pl-9 lg:grid lg:grid-cols-[300px_64px_minmax(0,1fr)] lg:py-16 lg:pl-0"
           >
             {/* 節點：垂直位置對齊年份的中心 */}
             <span
               aria-hidden="true"
-              className="absolute top-[calc(3rem+30px)] left-[11px] z-10 -translate-x-1/2 -translate-y-1/2 lg:top-[calc(4rem+52px)] lg:left-[332px]"
+              className="absolute top-[calc(2.5rem+24px)] left-[11px] z-10 -translate-x-1/2 -translate-y-1/2 lg:top-[calc(4rem+52px)] lg:left-[332px]"
             >
               <Node major={i === 0} />
             </span>

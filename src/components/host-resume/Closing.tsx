@@ -1,0 +1,59 @@
+import Image from "next/image";
+import Link from "next/link";
+import { HOST, HOST_CONTACT_QR, HOST_LEGAL_LINKS } from "@/constants/hostTsengTian";
+import { SITE } from "@/constants/site";
+import Reveal from "./Reveal";
+
+/** A 版結尾區：同一個暖棕黑底，一條細線、一個標題、Email 和一小張 QR，不放公司資訊 */
+export default function Closing() {
+  const { email } = SITE.contact;
+
+  return (
+    <section id="contact" className="bg-stage-ink px-5 pt-6 pb-12 md:pt-10 md:pb-16 lg:px-8">
+      <Reveal className="mx-auto max-w-4xl border-t border-stage-line pt-10 md:pt-14">
+        <div className="grid gap-9 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
+          <div>
+            <h2 className="font-stage text-3xl leading-tight text-stage-cream md:text-[2.5rem]">{HOST.cta}</h2>
+            <p className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <span className="text-sm text-stage-mute">Email</span>
+              <a
+                href={`mailto:${email}`}
+                className="text-base break-all text-stage-cream underline decoration-stage-line underline-offset-4 transition-colors hover:decoration-stage-accent"
+              >
+                {email}
+              </a>
+            </p>
+            <a
+              href={`mailto:${email}?subject=${encodeURIComponent("合作洽詢")}`}
+              className="mt-6 inline-block rounded-full bg-stage-accent px-6 py-2.5 text-sm font-semibold text-stage-ink transition-transform hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+            >
+              寄信洽詢
+            </a>
+          </div>
+
+          <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3">
+            <div className="relative h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[14px] bg-white">
+              <Image src={HOST_CONTACT_QR.src} alt={HOST_CONTACT_QR.alt} fill sizes="112px" className="object-contain p-1.5" />
+            </div>
+            <p className="text-sm text-stage-mute">{HOST_CONTACT_QR.caption}</p>
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+/** 頁尾：只有兩個很小、很淡的連結 */
+export function Colophon() {
+  return (
+    <footer className="bg-stage-ink pb-8 text-center text-xs text-stage-mute/80">
+      <nav className="flex justify-center gap-5">
+        {HOST_LEGAL_LINKS.map((l) => (
+          <Link key={l.href} href={l.href} className="underline-offset-2 transition-colors hover:text-stage-cream hover:underline">
+            {l.label}
+          </Link>
+        ))}
+      </nav>
+    </footer>
+  );
+}

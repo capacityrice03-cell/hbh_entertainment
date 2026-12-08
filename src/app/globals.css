@@ -83,6 +83,18 @@
   animation: stage-photo 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* B 版主視覺的照片淡出邊緣：只在電腦版用（手機版照片裁成拱門，不需要淡出） */
+@media (min-width: 1024px) {
+  .stage-fade-lg {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 80%, transparent),
+      linear-gradient(to bottom, transparent, #000 5%, #000 66%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 16%, #000 80%, transparent),
+      linear-gradient(to bottom, transparent, #000 5%, #000 66%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+
 /* 使用者設定「減少動態效果」：全部直接顯示、不動 */
 @media (prefers-reduced-motion: reduce) {
   .stage-rise,
