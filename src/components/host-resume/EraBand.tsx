@@ -28,7 +28,11 @@ export default function EraBand({
           <Year year={era.years} />
         </Reveal>
         <Reveal className="mt-6 lg:mt-10 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-x-16">
-          <h3 id={`era-${era.id}-title`} className="font-stage text-2xl leading-snug text-balance text-stage-cream md:text-4xl md:leading-tight">
+          {/* break-keep：標題只在空格和標點換行，不把「啦啦隊」這種詞拆成兩行（Rice 2026-12-09：「注意斷行的問題」）；真的放不下才硬斷 */}
+          <h3
+            id={`era-${era.id}-title`}
+            className="font-stage text-2xl leading-snug text-balance break-keep [overflow-wrap:anywhere] text-stage-cream md:text-4xl md:leading-tight"
+          >
             {era.title}
           </h3>
           <div className="mt-4 max-w-[38em] lg:mt-1">

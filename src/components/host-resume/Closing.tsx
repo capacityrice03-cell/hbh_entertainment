@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HOST, HOST_CONTACT_QR, HOST_LEGAL_LINKS } from "@/constants/hostTsengTian";
+import { HOST, HOST_COMPANY_LOGO, HOST_CONTACT_QR, HOST_LEGAL_LINKS } from "@/constants/hostTsengTian";
 import { SITE } from "@/constants/site";
 import Reveal from "./Reveal";
 
-/** A 版結尾區：同一個暖棕黑底，一條細線、一個標題、Email 和一小張 QR，不放公司資訊 */
+/** A 版結尾區：同一個暖棕黑底，一條細線、一個標題、Email、一小張 QR 和一個跟 QR 等高的公司 Logo（公司資訊只有這個 Logo） */
 export default function Closing() {
   const { email } = SITE.contact;
 
@@ -37,17 +37,32 @@ export default function Closing() {
             </p>
           </div>
 
-          <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3">
+          {/* 左邊 QR（下面一行小字），右邊公司 Logo：兩個一樣高（--sz，112px；很窄的手機會一起縮小才不會超出畫面），中間一條細線隔開 */}
+          <div className="grid w-fit grid-cols-[auto_auto] items-center gap-x-4 gap-y-3 [--sz:min(112px,29vw)] md:gap-x-8">
             {/* QR 圖可以點：手機沒辦法掃自己螢幕上的 QR，點了直接開 LINE 加好友 */}
             <a
               href={HOST_CONTACT_QR.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative block h-[112px] w-[112px] shrink-0 overflow-hidden rounded-[14px] bg-white"
+              className="relative block h-[var(--sz)] w-[var(--sz)] shrink-0 overflow-hidden rounded-[14px] bg-white"
             >
               {/* sizes 故意寫大一倍：QR 要夠清楚才掃得到，讓瀏覽器拿大一級的縮圖 */}
               <Image src={HOST_CONTACT_QR.src} alt={HOST_CONTACT_QR.alt} fill sizes="256px" className="object-contain p-1.5" />
             </a>
+            {/* 公司 Logo：跟 QR 一樣高，點了回官網首頁（Rice 2026-12-09） */}
+            <Link
+              href={HOST_COMPANY_LOGO.href}
+              className="block border-l border-stage-line pl-4 transition-opacity hover:opacity-80 md:pl-8"
+            >
+              <Image
+                src={HOST_COMPANY_LOGO.src}
+                alt={SITE.name}
+                width={HOST_COMPANY_LOGO.w}
+                height={HOST_COMPANY_LOGO.h}
+                sizes="368px"
+                className="h-[var(--sz)] w-auto max-w-none"
+              />
+            </Link>
             <p className="text-sm text-stage-mute">{HOST_CONTACT_QR.caption}</p>
           </div>
         </div>

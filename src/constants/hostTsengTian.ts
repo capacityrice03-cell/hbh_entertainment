@@ -54,6 +54,16 @@ export const HOST_CONTACT_QR = {
   href: "https://line.me/ti/p/pCq0Rt91QX",
 } as const;
 
+// 結尾區的公司 Logo（Rice 2026-12-09：「好不好娛樂的logo可以出現在最底下這邊，和qr code等大應該比例協調」）。
+// 這是「A 版不放公司 Logo」的例外：只有最下面聯絡區放一個，頁面其他地方照舊不放。
+// 用深色底的白字版（跟提案頁同一張圖），點了回官網首頁。
+export const HOST_COMPANY_LOGO = {
+  src: "/images/proposal/logo-light.png",
+  w: 1225,
+  h: 746,
+  href: "/",
+} as const;
+
 export const HOST_LEGAL_LINKS = [
   { label: "隱私權政策", href: "/privacy/" },
   { label: "服務條款", href: "/terms/" },
