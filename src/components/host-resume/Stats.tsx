@@ -74,7 +74,7 @@ export default function Stats() {
               alt={HOST.ctaInquiry}
               width={HOST.ctaInquiryImage.w}
               height={HOST.ctaInquiryImage.h}
-              sizes="(min-width: 768px) 280px, 248px"
+              sizes="(min-width: 768px) 298px, 265px"
               className="h-16 w-auto md:h-[72px]"
             />
           </a>

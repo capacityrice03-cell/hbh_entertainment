@@ -40,7 +40,8 @@ export const HOST = {
   // 按鈕做成圖片（Rice 2026-12-09：「按鈕設計小顆的做成和上方風格相符的圖片吧」）：跟上面 IG／FB 兩張圖同一套畫法
   // （同底色、清松手寫體、橘色手寫底線）。圖是顯示大小的 3 倍。上面的 ctaInquiry 當圖片的替代文字（搜尋引擎、螢幕閱讀器讀這個）。
   // 改字或重出圖：素材/_claude工作/host-resume/social-cards/make_cta_button.py
-  ctaInquiryImage: { src: `${IMG}/cta-inquiry.png`, w: 745, h: 192 },
+  // 字後面兩個手寫的向下箭頭（Rice：「加兩個向下的箭頭」）
+  ctaInquiryImage: { src: `${IMG}/cta-inquiry.png`, w: 795, h: 192 },
   photo: {
     src: `${IMG}/apl-2026.jpg`,
     w: 1567,
