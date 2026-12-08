@@ -7,9 +7,12 @@ const FADE = "linear-gradient(to right, transparent, #000 16%, #000 80%, transpa
 /** 主視覺：蘋果式大字＋一張黑底照片。電腦版文字在左、照片在右；手機版照片在上 */
 export default function Hero() {
   return (
-    <section className="relative overflow-x-clip bg-stage-ink">
+    // overflow-clip（上下左右都裁）：照片轉斜、放大時四個角會超出這一區，裁在這一區裡，不蓋到下面的數字
+    <section className="relative overflow-clip bg-stage-ink">
       <div className="mx-auto grid max-w-7xl items-center px-5 pt-10 pb-10 md:pt-14 md:pb-16 lg:min-h-[min(100svh,50rem)] lg:grid-cols-12 lg:px-8 lg:py-16">
-        <div className="stage-photo relative -mx-5 bg-stage-ink lg:order-2 lg:col-span-7 lg:mx-0 lg:justify-self-end">
+        {/* before：一塊比照片大的頁面底色。照片的黑底是靠 lighten 跟「這個外框裡的底色」混掉的，
+            照片轉斜、放大超出外框的地方沒有底色可以混，會露出一塊比較黑的角；所以把底色往外多鋪一圈（上下 40%、左右 15%） */}
+        <div className="stage-photo relative -mx-5 bg-stage-ink before:absolute before:-inset-x-[15%] before:-inset-y-[40%] before:bg-stage-ink before:content-[''] lg:order-2 lg:col-span-7 lg:mx-0 lg:justify-self-end">
           <Image
             src={HOST.photo.src}
             alt={HOST.photo.alt}

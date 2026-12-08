@@ -82,61 +82,74 @@
 .stage-photo {
   animation: stage-photo 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-/* 主視覺照片的「呼吸」：進場後很慢地微微放大再縮回（Rice 2026-12-09：「首圖曾甜，可以微微的放大縮小呈現動態嗎」）。
-   加在 img 本身（不是外層）：img 用 mix-blend-mode 跟外層的底色混合，中間再包一層有 transform 的元素會讓混色失效。
-   要調幅度改 scale（現在放大 4%），要調快慢改秒數（現在 6 秒放大、6 秒縮回） */
+/* 主視覺照片的動態（Rice 2026-12-09）。原本是很慢的呼吸（放大 4%、來回 12 秒），Rice：「中間的呼吸感太輕微沒效果，
+   改為 左旋轉-35度(0.5秒）、右旋轉35度(0.5秒），回中間0度(快切放大縮小3秒），然後循環」「快切放大縮小共2次3秒時長」
+   「左跟右是消失後，各出現0.5秒」。一輪 4.75 秒（下面的 % ＝ 秒數 ÷ 4.75）：
+     0.00–0.10 秒 淡出（消失）
+     0.25–0.75 秒 轉左 -35 度出現 0.5 秒（前後各 0.1 秒淡入淡出，角度在看不見的時候換）
+     1.00–1.50 秒 轉右 35 度出現 0.5 秒
+     1.75–4.75 秒 回正 0 度 3 秒，放大縮小 2 次：每次 0.2 秒快速放大 → 停 0.6 秒 → 0.2 秒快速縮回 → 停 0.5 秒
+   要調角度改 35deg，要調放大幅度改 1.1，要調整體快慢改 .stage-breathe 的 4.75s（各段會等比例變）。
+   加在 img 本身（不是外層）：img 用 mix-blend-mode 跟外層的底色混合，中間再包一層有 transform 的元素會讓混色失效。 */
 @keyframes stage-breathe {
-  from {
-    transform: scale(1);
+  0% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
   }
-  to {
-    transform: scale(1.04);
+  2.105% {
+    opacity: 0;
+    transform: rotate(0deg) scale(1);
+  }
+  3.158% {
+    opacity: 0;
+    transform: rotate(-35deg) scale(1);
+  }
+  5.263%,
+  15.789% {
+    opacity: 1;
+    transform: rotate(-35deg) scale(1);
+  }
+  17.895% {
+    opacity: 0;
+    transform: rotate(-35deg) scale(1);
+  }
+  18.947% {
+    opacity: 0;
+    transform: rotate(35deg) scale(1);
+  }
+  21.053%,
+  31.579% {
+    opacity: 1;
+    transform: rotate(35deg) scale(1);
+  }
+  33.684% {
+    opacity: 0;
+    transform: rotate(35deg) scale(1);
+  }
+  34.737% {
+    opacity: 0;
+    transform: rotate(0deg) scale(1);
+  }
+  36.842%,
+  57.895%,
+  68.421%,
+  89.474%,
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  41.053%,
+  53.684%,
+  72.632%,
+  85.263% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1.1);
   }
 }
 .stage-breathe {
-  transform-origin: 50% 45%;
-  animation: stage-breathe 6s ease-in-out 1.2s infinite alternate;
-  will-change: transform;
-}
-
-/* 邀約按鈕貼圖的動態（Rice 2026-12-09：「中間的呼吸感太輕微沒效果，改為 左旋轉-35度(0.5秒）、右旋轉35度(0.5秒），
-   回中間0度(快切放大縮小3秒），然後循環」）。一輪 4 秒：
-   0–0.5 秒往左轉到 -35 度 → 0.5–1 秒往右轉到 35 度 → 1–4 秒回正，快速放大縮小 7 下（每下 0.4 秒，前 0.2 秒同時轉回 0 度）。
-   要調角度改 35deg，要調放大幅度改 1.18，要調快慢改 .stage-wiggle 的 4s（三段會等比例變） */
-@keyframes stage-wiggle {
-  0% {
-    transform: rotate(0deg) scale(1);
-  }
-  12.5% {
-    transform: rotate(-35deg) scale(1);
-  }
-  25% {
-    transform: rotate(35deg) scale(1);
-  }
-  30%,
-  40%,
-  50%,
-  60%,
-  70%,
-  80%,
-  90% {
-    transform: rotate(0deg) scale(1.18);
-  }
-  35%,
-  45%,
-  55%,
-  65%,
-  75%,
-  85%,
-  95%,
-  100% {
-    transform: rotate(0deg) scale(1);
-  }
-}
-.stage-wiggle {
   transform-origin: 50% 50%;
-  animation: stage-wiggle 4s ease-in-out 1.2s infinite;
-  will-change: transform;
+  animation: stage-breathe 4.75s linear 1.2s infinite;
+  will-change: transform, opacity;
 }
 
 /* B 版主視覺的照片淡出邊緣：只在電腦版用（手機版照片裁成拱門，不需要淡出） */
@@ -155,8 +168,7 @@
 @media (prefers-reduced-motion: reduce) {
   .stage-rise,
   .stage-photo,
-  .stage-breathe,
-  .stage-wiggle {
+  .stage-breathe {
     animation: none;
   }
   [data-reveal] {
