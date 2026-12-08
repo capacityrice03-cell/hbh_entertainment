@@ -87,48 +87,49 @@
    「左跟右是消失後，各出現0.5秒」→ 再調秒數：「左-30度1秒，消失0.5秒，右35度1秒，消失0.5秒，中0度彈跳大小2次，有一點線性的彈大彈小，2次」。
    → 快切太硬，改回呼吸感、秒數拉長：「呼吸感出現左-35度2秒，消失0.8秒，呼吸感出現右35度2秒，消失0.8秒，中呼吸感出現，
    拉大2秒拉小兩秒、拉大兩秒、拉小2秒、消失0.8秒，重複循環」「擋到字沒關係」。
-   一輪 14.4 秒（下面的 % ＝ 秒數 ÷ 14.4），從回正那一段開始（一進頁面先看到正的她浮出來；一直循環，順序跟 Rice 講的一樣）：
+   → 消失縮短：「消失改0.3秒」。
+   一輪 12.9 秒（下面的 % ＝ 秒數 ÷ 12.9），從回正那一段開始（一進頁面先看到正的她浮出來；一直循環，順序跟 Rice 講的一樣）：
       0.0– 8.0 秒 回正 0 度：拉大 2 秒 → 拉小 2 秒 → 拉大 2 秒 → 拉小 2 秒（頭 0.5 秒浮出來、尾 0.5 秒淡掉）
-      8.0– 8.8 秒 消失 0.8 秒
-      8.8–10.8 秒 左斜 -35 度出現 2 秒（頭 0.5 秒浮出來、尾 0.5 秒淡掉；這 2 秒同時很慢地放大 4%，是我加的呼吸感）
-     10.8–11.6 秒 消失 0.8 秒
-     11.6–13.6 秒 右斜 35 度出現 2 秒（同上）
-     13.6–14.4 秒 消失 0.8 秒
+      8.0– 8.3 秒 消失 0.3 秒
+      8.3–10.3 秒 左斜 -35 度出現 2 秒（頭 0.5 秒浮出來、尾 0.5 秒淡掉；這 2 秒同時很慢地放大 4%，是我加的呼吸感）
+     10.3–10.6 秒 消失 0.3 秒
+     10.6–12.6 秒 右斜 35 度出現 2 秒（同上）
+     12.6–12.9 秒 消失 0.3 秒
    旋轉的圓心在她的下半身（Rice：「曾甜下半部為圓心的概念，上述角度是從這開始看左-30度，右35度」）＝ transform-origin 50% 95%
    （照片正下方中間、她腰的位置），像不倒翁那樣上半身往左、往右倒。放大縮小還是以照片中心為準：圓心移到下面後，
    放大會變成只往上長，所以放大時加 translateY 補回來（＝(放大倍數−1)×(95%−50%)：1.1 配 4.5%、1.04 配 1.8%；改放大幅度要一起改）。
    拆成兩個動畫（位置大小一個、出現消失一個）：這樣拉大拉小可以用 ease-in-out，不會被淡入淡出的時間點切斷。
-   要調圓心改 transform-origin，要調角度改 -35deg／35deg，要調放大幅度改 1.1，要調整體快慢改 .stage-breathe 的兩個 14.4s（各段會等比例變）。
+   要調圓心改 transform-origin，要調角度改 -35deg／35deg，要調放大幅度改 1.1，要調整體快慢改 .stage-breathe 的兩個 12.9s（各段會等比例變）。
    加在 img 本身（不是外層）：img 用 mix-blend-mode 跟外層的底色混合，中間再包一層有 transform 的元素會讓混色失效。 */
 /* 位置和大小（角度在看不見的時候換：step-end ＝ 停在原樣，到下一格才跳過去） */
 @keyframes stage-breathe-move {
   0%,
-  27.778% {
+  31.008% {
     transform: rotate(0deg) translateY(0%) scale(1);
     animation-timing-function: ease-in-out;
   }
-  13.889%,
-  41.667% {
+  15.504%,
+  46.512% {
     transform: rotate(0deg) translateY(4.5%) scale(1.1);
     animation-timing-function: ease-in-out;
   }
-  55.556% {
+  62.016% {
     transform: rotate(0deg) translateY(0%) scale(1);
     animation-timing-function: step-end;
   }
-  61.111% {
+  64.341% {
     transform: rotate(-35deg) translateY(0%) scale(1);
     animation-timing-function: linear;
   }
-  75% {
+  79.845% {
     transform: rotate(-35deg) translateY(1.8%) scale(1.04);
     animation-timing-function: step-end;
   }
-  80.556% {
+  82.171% {
     transform: rotate(35deg) translateY(0%) scale(1);
     animation-timing-function: linear;
   }
-  94.444% {
+  97.674% {
     transform: rotate(35deg) translateY(1.8%) scale(1.04);
     animation-timing-function: step-end;
   }
@@ -139,28 +140,28 @@
 /* 出現和消失（每次 0.5 秒慢慢浮出來、0.5 秒慢慢淡掉） */
 @keyframes stage-breathe-fade {
   0%,
-  55.556%,
-  61.111%,
-  75%,
-  80.556%,
-  94.444%,
+  62.016%,
+  64.341%,
+  79.845%,
+  82.171%,
+  97.674%,
   100% {
     opacity: 0;
   }
-  3.472%,
-  52.083%,
-  64.583%,
-  71.528%,
-  84.028%,
-  90.972% {
+  3.876%,
+  58.14%,
+  68.217%,
+  75.969%,
+  86.047%,
+  93.798% {
     opacity: 1;
   }
 }
 .stage-breathe {
   transform-origin: 50% 95%;
   animation:
-    stage-breathe-move 14.4s linear infinite,
-    stage-breathe-fade 14.4s ease-in-out infinite;
+    stage-breathe-move 12.9s linear infinite,
+    stage-breathe-fade 12.9s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
