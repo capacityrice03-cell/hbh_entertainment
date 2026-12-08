@@ -24,10 +24,10 @@ export const HOST = {
     "三立台灣台《寶島神很大》主持人", // 草稿
     "夢想家啦啦隊 Formosa Sexy", // Rice 2026-12-08 選的寫法（她 IG 簡介有這一項）
   ],
-  // Rice 2026-12-08 深夜：A 版名字下面不放上面三行頭銜，改放半透明標籤（同一晚再改成這三個，逐字），每個都連到最下面的聯絡區。
+  // Rice 2026-12-08 深夜：A 版名字下面不放上面三行頭銜；這三個半透明標籤（逐字）放在最下面聯絡區「期待與您的合作」下方。
   // titles 還留著：B 版畫面、搜尋結果的頁面說明、結構化資料的職稱在用。
-  tags: ["主持人/歌手 節目&活動", "商品 代言/業配", "戲劇演出"],
-  // A 版最下面聯絡區的標題（Rice 2026-12-08 深夜，逐字）。A 版名字下面的「邀約主持」按鈕已拿掉，標籤都連到聯絡區。
+  tags: ["主持人/歌手 節目&活動", "品牌 代言/業配", "戲劇演出"],
+  // A 版最下面聯絡區的標題（Rice 2026-12-08 深夜，逐字）。A 版名字下面的「邀約主持」按鈕已拿掉。
   closingTitle: "期待與您的合作",
   cta: "邀約主持", // 草稿。現在只有 B 版在用
   photo: {
@@ -148,6 +148,8 @@ export type TimelineEntry = {
   lines: readonly string[];
   /** 有照片的年份才會做成大圓角區塊 */
   photos?: { main: HostPhoto; small: readonly HostPhoto[] };
+  /** 這一年的影片（沒有聲音，捲到才自動播、重複播）。A 版放在區塊最上面，原本的大照片往下排；B 版不放 */
+  video?: { src: string; poster: string; w: number; h: number; label: string };
 };
 
 // 新到舊，2026 在最上面。全部草稿。
@@ -156,6 +158,15 @@ export const HOST_TIMELINE: readonly TimelineEntry[] = [
     year: "2026",
     title: "傳說對決十週年總決賽，台北大巨蛋",
     lines: ["傳說對決 APL 2026 國際賽，越南峴港", "傳說對決城市賽五站", "六都電競總決賽，連續第三年"],
+    // Rice 2026-12-08 剪的主持精華（2026 大巨蛋那場，沒有聲音）。原檔在雲端 素材_claude03/素材_官網/素材_曾甜主頁/，
+    // 轉檔做法見 素材/_claude工作/host-resume/video/README.md
+    video: {
+      src: "/videos/hosts/tseng-tian-dome-2026.mp4",
+      poster: `${IMG}/dome-2026-poster.jpg`,
+      w: 1280,
+      h: 720,
+      label: "曾甜主持傳說對決十週年總決賽的精華片段，沒有聲音",
+    },
     photos: {
       main: {
         src: `${IMG}/gcs-final-stage.jpg`,

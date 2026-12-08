@@ -1,4 +1,4 @@
-import { HOST_SOCIALS, HOST_STATS_MAIN, HOST_STATS_SIDE, type HostStat } from "@/constants/hostTsengTian";
+import { HOST_SOCIALS, HOST_STATS_MAIN, type HostStat } from "@/constants/hostTsengTian";
 import CountUp from "./CountUp";
 import Reveal from "./Reveal";
 import SocialCard from "./SocialCard";
@@ -18,18 +18,17 @@ function Num({ s }: { s: HostStat }) {
 }
 
 /**
- * 超大數字：不加框、不加裝飾。傳說對決的三個數字併成一整塊、共用一句小字；寶島神很大另外一塊。
- * 電腦版靠留白分開，手機版用 1px 細線分列；下面是她的社群。
+ * 超大數字：不加框、不加裝飾。傳說對決的三個數字併成一整塊、共用三行小字。
+ * 電腦版三個數字平均排開，手機版上下各一條 1px 細線；下面是她的社群。
  */
 export default function Stats() {
   const main = HOST_STATS_MAIN;
-  const side = HOST_STATS_SIDE;
   return (
     <section className="bg-stage-ink pb-4 md:pb-16">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <Reveal>
-          <div className="grid border-b border-stage-line md:gap-y-14 md:border-b-0 lg:grid-cols-4 lg:gap-x-8">
-            <div className="border-t border-stage-line py-5 md:border-t-0 md:py-0 lg:col-span-3">
+          <div className="border-b border-stage-line md:border-b-0">
+            <div className="border-t border-stage-line py-5 md:border-t-0 md:py-0">
               <ul className="flex flex-wrap items-baseline gap-x-5 gap-y-3 md:gap-x-12 lg:grid lg:grid-cols-3 lg:gap-x-8">
                 {main.items.map((s) => (
                   <li key={s.unit}>
@@ -49,10 +48,7 @@ export default function Stats() {
                 ))}
               </p>
             </div>
-            <div className="flex items-baseline gap-5 border-t border-stage-line py-5 md:block md:border-t-0 md:py-0">
-              <Num s={side.item} />
-              <p className="text-[13px] leading-relaxed text-pretty text-stage-mute md:mt-5 md:text-base">{side.label}</p>
-            </div>
+            {/* 「7 年 寶島神很大」Rice 2026-12-08 說先刪除；資料還在 HOST_STATS_SIDE（B 版在用），要加回來再放這裡 */}
           </div>
           {/* 社群：兩張設計圖，整張可點，捲到時人物彈入；圖下面一行真的文字（搜尋引擎讀得到） */}
           <ul className="mt-8 grid max-w-5xl gap-x-6 gap-y-5 text-sm sm:grid-cols-2 md:mt-14">

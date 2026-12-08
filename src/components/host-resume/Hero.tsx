@@ -38,22 +38,7 @@ export default function Hero() {
           >
             {HOST.name}
           </h1>
-          {/* 名字下面：半透明標籤（她做的事），每個都連到最下面的聯絡區；不放整句頭銜、不另外放邀約按鈕 */}
-          <ul
-            className="stage-rise mt-4 flex flex-wrap gap-2 md:mt-6 md:gap-2.5"
-            style={{ "--d": "0.35s" } as React.CSSProperties}
-          >
-            {HOST.tags.map((t) => (
-              <li key={t}>
-                <a
-                  href="#contact"
-                  className="block rounded-full border border-stage-cream/20 bg-stage-cream/10 px-3.5 py-2 text-sm leading-none text-stage-cream/90 backdrop-blur-sm transition-colors hover:border-stage-cream/40 hover:bg-stage-cream/20 hover:text-stage-cream md:px-4 md:py-2.5 md:text-[15px]"
-                >
-                  {t}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {/* 名字下面不放頭銜、標籤、按鈕（Rice 2026-12-08：標籤移到最下面「期待與您的合作」下方） */}
         </div>
       </div>
     </section>

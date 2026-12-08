@@ -4,6 +4,7 @@ import { motion, useScroll } from "motion/react";
 import Image from "next/image";
 import { useRef } from "react";
 import type { HostPhoto, TimelineEntry } from "@/constants/hostTsengTian";
+import ClipVideo from "./ClipVideo";
 import Reveal from "./Reveal";
 
 // 版面尺寸（線和節點的位置要和年份字高對得上）：
@@ -65,17 +66,23 @@ function Photo({ img, className, sizes }: { img: HostPhoto; className?: string; 
 }
 
 function EntryBody({ entry }: { entry: TimelineEntry }) {
-  const { title, lines, photos } = entry;
+  const { title, lines, photos, video } = entry;
 
-  // 有照片的年份：大圓角區塊，照片貼齊上緣，文字在下方
+  // 有照片的年份：大圓角區塊，照片（或影片）貼齊上緣，文字在下方
   if (photos) {
+    // 有影片時影片放最上面，原本的大照片往下排到小照片的第一張（整列寬）
+    const lower = video ? [photos.main, ...photos.small] : photos.small;
     return (
       <div className="max-w-[860px] overflow-hidden rounded-[32px] bg-stage-ink-2 md:rounded-[40px]">
-        <Photo
-          img={photos.main}
-          sizes="(min-width: 1280px) 860px, (min-width: 1024px) 60vw, 90vw"
-          className="aspect-[3/2] object-cover"
-        />
+        {video ? (
+          <ClipVideo {...video} className="aspect-video object-cover" />
+        ) : (
+          <Photo
+            img={photos.main}
+            sizes="(min-width: 1280px) 860px, (min-width: 1024px) 60vw, 90vw"
+            className="aspect-[3/2] object-cover"
+          />
+        )}
         <div className="p-6 md:p-10 lg:p-12">
           <h2 className="font-stage text-xl leading-snug text-balance text-stage-cream md:text-4xl md:leading-tight">{title}</h2>
           <div className="mt-4 space-y-1 text-[15px] leading-relaxed text-balance text-stage-mute md:mt-5 md:space-y-1.5 md:text-lg">
@@ -83,16 +90,24 @@ function EntryBody({ entry }: { entry: TimelineEntry }) {
               <p key={l}>{l}</p>
             ))}
           </div>
-          {photos.small.length > 0 && (
+          {lower.length > 0 && (
             <div className="mt-9 grid gap-3 sm:grid-cols-2 md:mt-10 md:gap-4">
-              {photos.small.map((p) => (
-                <Photo
-                  key={p.src}
-                  img={p}
-                  sizes="(min-width: 1280px) 380px, (min-width: 640px) 40vw, 80vw"
-                  className="rounded-[22px] md:rounded-[28px]"
-                />
-              ))}
+              {lower.map((p, i) => {
+                const wide = Boolean(video) && i === 0;
+                return (
+                  <div key={p.src} className={wide ? "sm:col-span-2" : undefined}>
+                    <Photo
+                      img={p}
+                      sizes={
+                        wide
+                          ? "(min-width: 1280px) 780px, (min-width: 1024px) 55vw, 80vw"
+                          : "(min-width: 1280px) 380px, (min-width: 640px) 40vw, 80vw"
+                      }
+                      className="rounded-[22px] md:rounded-[28px]"
+                    />
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
