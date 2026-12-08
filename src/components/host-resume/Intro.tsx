@@ -1,26 +1,11 @@
 import { HOST_INTRO } from "@/constants/hostTsengTian";
 import Reveal from "./Reveal";
+import { keepTogether } from "./keepTogether";
 
-// 「主持介紹」：一句話講清楚曾甜是誰、主持什麼（Rice 2026-12-09 選的 B 版，字在 hostTsengTian.ts 的 HOST_INTRO）。
-// 整句是真的文字（不是圖），搜尋引擎和 AI 讀得到；段落標題畫面上不顯示。
-// 之後三段介紹文字定稿，接在這一句下面。
-
-/** 把句子切開，keep 裡的詞各自包起來不換行（《寶島神很大》這類不會被拆成兩行） */
-function keepTogether(text: string, keep: readonly string[]) {
-  const escaped = keep.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  return text
-    .split(new RegExp(`(${escaped.join("|")})`))
-    .filter(Boolean)
-    .map((part, i) =>
-      keep.includes(part) ? (
-        <span key={i} className="whitespace-nowrap">
-          {part}
-        </span>
-      ) : (
-        part
-      ),
-    );
-}
+// 「主持介紹」三段（Rice 2026-12-09 選的版本1，每段一句、用名字當主詞；字在 hostTsengTian.ts 的 HOST_INTRO.paragraphs）。
+// 都是真的文字（不是圖），搜尋引擎和 AI 讀得到；段落標題畫面上不顯示。
+// 一句定位（HOST_INTRO.lead）不放這裡：Rice 2026-12-09 說跟數字下面那三行「整合就好，放在6年20+底下」，在 Stats.tsx。
+// 手機上下排，電腦三欄並排。
 
 export default function Intro() {
   return (
@@ -30,9 +15,11 @@ export default function Intro() {
           <h2 id="intro-title" className="sr-only">
             {HOST_INTRO.title}
           </h2>
-          <p className="max-w-4xl border-t border-stage-line pt-8 text-xl leading-[1.75] font-semibold text-stage-cream md:pt-12 md:text-[2rem] md:leading-[1.6]">
-            {keepTogether(HOST_INTRO.lead, HOST_INTRO.keep)}
-          </p>
+          <div className="grid max-w-5xl gap-x-10 gap-y-4 border-t border-stage-line pt-8 text-[15px] leading-[1.85] text-pretty text-stage-cream/80 md:pt-12 md:text-base lg:grid-cols-3">
+            {HOST_INTRO.paragraphs.map((t) => (
+              <p key={t}>{keepTogether(t, HOST_INTRO.keep)}</p>
+            ))}
+          </div>
         </Reveal>
       </div>
     </section>

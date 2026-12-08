@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { HOST, HOST_SOCIALS, HOST_STATS_MAIN, type HostStat } from "@/constants/hostTsengTian";
+import { HOST, HOST_INTRO, HOST_SOCIALS, HOST_STATS_MAIN, type HostStat } from "@/constants/hostTsengTian";
 import CountUp from "./CountUp";
+import { keepTogether } from "./keepTogether";
 import Reveal from "./Reveal";
 import SocialCard from "./SocialCard";
 
@@ -47,6 +48,10 @@ export default function Stats() {
                     {i < main.notes.length - 1 ? "、" : ""}
                   </span>
                 ))}
+              </p>
+              {/* 一句定位（Rice 2026-12-09 選的 B 版）：Rice 說跟上面三行「整合就好，放在6年20+底下」，所以接在同一塊、用同一種小字，不另外開一區 */}
+              <p className="mt-3 max-w-2xl text-[13px] leading-relaxed text-pretty text-stage-cream md:mt-4 md:text-base">
+                {keepTogether(HOST_INTRO.lead, HOST_INTRO.keep)}
               </p>
             </div>
             {/* 「7 年 寶島神很大」Rice 2026-12-08 說先刪除；資料還在 HOST_STATS_SIDE（B 版在用），要加回來再放這裡 */}
