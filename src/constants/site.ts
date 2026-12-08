@@ -91,8 +91,8 @@ export const NAV = [
   { label: "服務項目", href: "#services" },
   { label: "短影音", href: "#short-video" },
   { label: "實際案例", href: "#cases" },
-  // 主持人頁（/sweety80419/）還在調整，Rice 2026-12-08 說「等到都做好了再上線」。做好後在這裡加回：
-  // { label: "活動主持人", href: "/sweety80419/" },
+  // 2026-12-08 Rice：主持人頁公開、放進選單。目前只有一位，直接連她的頁；之後有總覽頁 /hosts/ 再改連總覽
+  { label: "活動主持人", href: "/sweety80419/" },
   { label: "場域租借", href: "/venue/" },
 ] as const;
 
