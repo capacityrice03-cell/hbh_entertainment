@@ -124,6 +124,10 @@ export type HostSocialLayers = {
   base: string;
   person: string;
   num: string;
+  /** 平台圖示自己一層（Rice 2026-12-09：「把它們各自做成，和人物的對向彈入」）：從人物的對面彈進來 */
+  icon: string;
+  /** 圖示的中心點（CSS transform-origin）：彈的時候以這一點放大縮小。數字來自 make_social_cards.py 印出的 center % */
+  iconOrigin: string;
   w: number;
   h: number;
   alt: string;
@@ -149,6 +153,8 @@ export const HOST_SOCIALS = [
       base: `${IMG}/social-ig-base.png`,
       person: `${IMG}/social-ig-person.png`,
       num: `${IMG}/social-ig-num.png`,
+      icon: `${IMG}/social-ig-icon.png`,
+      iconOrigin: "12.12% 16.17%",
       w: 1200,
       h: 900,
       alt: "曾甜 Instagram 帳號 sweety80419，追蹤 21.9萬",
@@ -171,6 +177,8 @@ export const HOST_SOCIALS = [
       base: `${IMG}/social-fb-base.png`,
       person: `${IMG}/social-fb-person.png`,
       num: `${IMG}/social-fb-num.png`,
+      icon: `${IMG}/social-fb-icon.png`,
+      iconOrigin: "87.92% 16.11%",
       w: 1200,
       h: 900,
       alt: "曾甜 Facebook 粉絲專頁「曾甜粉絲頁」，追蹤 54萬",
