@@ -373,16 +373,7 @@ export const HOST_ERA_SHOW = {
       quote: "我寶島神很大我驕傲！ 今年金鐘我也要沾個光一起走紅毯",
       href: "https://www.instagram.com/p/CjK77wiPv6b/",
     },
-    {
-      src: `${IMG}/era/baodao-wrap.jpg`,
-      w: 960,
-      h: 1200,
-      alt: "曾甜穿黑色外套，手托著臉對鏡頭微笑",
-      date: "2022.10",
-      label: "外景收工",
-      quote: "終於收工回家",
-      href: "https://www.instagram.com/p/CjnBfPxPAgT/",
-    },
+    // Rice 2026-12-09：「照片位置左右交換」→ 金鐘紅毯這張排到外景收工前面
     {
       src: `${IMG}/era/baodao-golden-bell-team.jpg`,
       w: 830,
@@ -392,6 +383,16 @@ export const HOST_ERA_SHOW = {
       label: "第 57 屆金鐘獎・生活風格節目獎",
       quote: "我們寶島神很大得金鐘啦…真的謝謝那些打下江山的前輩，也辛苦現在整個節目團隊",
       href: "https://www.instagram.com/p/Cj-sN7IPk8m/",
+    },
+    {
+      src: `${IMG}/era/baodao-wrap.jpg`,
+      w: 960,
+      h: 1200,
+      alt: "曾甜穿黑色外套，手托著臉對鏡頭微笑",
+      date: "2022.10",
+      label: "外景收工",
+      quote: "終於收工回家",
+      href: "https://www.instagram.com/p/CjnBfPxPAgT/",
     },
     {
       src: `${IMG}/era/baodao-golden-bell-gown.jpg`,
