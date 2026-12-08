@@ -4,6 +4,7 @@ import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import ShortVideo from "@/components/sections/ShortVideo";
+import HostFeature from "@/components/sections/HostFeature";
 import IgFeed from "@/components/sections/IgFeed";
 import Cases from "@/components/sections/Cases";
 import Contact from "@/components/sections/Contact";
@@ -60,6 +61,7 @@ export default function Home() {
         <Hero />
         <Services />
         <ShortVideo />
+        <HostFeature />
         <IgFeed />
         <Cases />
         <Contact />

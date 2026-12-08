@@ -1,0 +1,82 @@
+import Image from "next/image";
+import Link from "next/link";
+import HostFeaturePop from "@/components/sections/HostFeaturePop";
+import { HOME_FEATURE as F } from "@/constants/hostTsengTian";
+
+/**
+ * 首頁「曾甜特區」：整塊是一顆大按鈕（點了到曾甜頁）。
+ * 外面的底沿用首頁淺色，裡面的框用曾甜頁的暖棕黑，像貼在首頁上的一張大貼紙。
+ * 人物比框高：頭和手衝出上緣，下半身被下緣切掉（框外只有上方露出，所以只裁下緣）。
+ * 層次（跟曾甜頁首圖一樣）：底「主持人」藝術字 → 人物（呼吸）→ 名字、按鈕句在最上層。
+ * 動態：人物不左右搖，只做大小彈動（globals.css 的 .home-host-pulse；Rice 2026-12-09：「不用左右 就大小彈動引人注目」）。
+ */
+export default function HostFeature() {
+  return (
+    // overflow-x-clip：人物搖到最左最右也不會讓整頁左右捲動；上方不裁，人物才能衝出去
+    <section className="relative overflow-x-clip bg-brand-cream/60 pt-14 pb-14 md:pt-20 md:pb-20 lg:pt-28">
+      <div className="mx-auto max-w-4xl px-4">
+        <Link
+          href={F.href}
+          aria-label={F.label}
+          className="group relative block rounded-[2rem] outline-offset-8 focus-visible:outline-3 focus-visible:outline-brand-orange-ink"
+        >
+          <span className="relative block aspect-[15/9] -rotate-[1.5deg] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:rotate-0 md:aspect-[3/1] motion-reduce:transition-none">
+            {/* 框：暖棕黑底＋人物後面一個淡淡的圓 */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 overflow-hidden rounded-[2rem] bg-stage-ink shadow-[0_18px_40px_-14px_rgba(18,14,12,0.55)] ring-1 ring-stage-cream/10"
+            >
+              <span className="absolute top-[6%] right-[1%] aspect-square w-[62%] rounded-full bg-stage-ink-2 md:right-[14%] md:w-[44%]" />
+            </span>
+
+            {/* 最下層：「主持人」橘色藝術字 */}
+            <Image
+              src={F.role.src}
+              alt=""
+              width={F.role.w}
+              height={F.role.h}
+              aria-hidden="true"
+              sizes="(min-width: 768px) 280px, 150px"
+              className="absolute top-[46%] left-[6%] w-[32%] -rotate-6 md:top-[14%] md:right-[3%] md:left-auto md:w-[21%] md:rotate-6"
+            />
+
+            {/* 人物：只裁下緣（clip-path 的上、左、右往外放很大）。圖往下多伸出一截，彈動縮小時下緣不會浮起來 */}
+            <span className="absolute inset-0 block [clip-path:inset(-400%_-400%_0_-400%)]">
+              <HostFeaturePop className="absolute right-[0%] bottom-[-12%] block aspect-[900/1013] h-[142%] md:right-[10%] md:h-[158%]">
+                <Image
+                  src={F.person.src}
+                  alt=""
+                  width={F.person.w}
+                  height={F.person.h}
+                  sizes="(min-width: 768px) 480px, 290px"
+                  className="home-host-pulse block h-full w-full"
+                  style={{ transformOrigin: "50% 90%" }}
+                />
+              </HostFeaturePop>
+            </span>
+
+            {/* 最上層：名字、按鈕句 */}
+            <Image
+              src={F.name.src}
+              alt=""
+              width={F.name.w}
+              height={F.name.h}
+              aria-hidden="true"
+              sizes="(min-width: 768px) 280px, 150px"
+              className="absolute top-[6%] left-[5%] w-[38%] md:top-[12%] md:left-[6%] md:w-[26%]"
+            />
+            <Image
+              src={F.cta.src}
+              alt=""
+              width={F.cta.w}
+              height={F.cta.h}
+              aria-hidden="true"
+              sizes="(min-width: 768px) 300px, 210px"
+              className="absolute bottom-[8%] left-[5%] w-[43%] transition-transform duration-300 group-hover:translate-x-1 md:bottom-[12%] md:left-[6%] md:w-[30%]"
+            />
+          </span>
+        </Link>
+      </div>
+    </section>
+  );
+}

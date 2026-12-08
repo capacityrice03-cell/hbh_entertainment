@@ -174,6 +174,46 @@
   will-change: transform;
 }
 
+/* 首頁「曾甜特區」人物的彈動（Rice 2026-12-09：「動態可以換一個方式，不用左右 就大小彈動引人注目」）。
+   不左右搖，只有大小：一輪 2.6 秒，一直循環（下面的 % ＝ 秒數 ÷ 2.6）：
+      彈大到 112% → 縮回 97% → 再彈到 107% → 回 99% → 小彈 102% → 回原本大小（共約 1.25 秒）→ 停約 1.35 秒
+   圓心在人物下方中間（元件上設 transform-origin），所以變大是「往上、往框外長」，下緣不會動。
+   要調：彈多大改 1.12／1.07，整體快慢改 2.6s，想停久一點就把 48% 往前挪。 */
+@keyframes home-host-pulse {
+  0% {
+    transform: scale(1);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  8% {
+    transform: scale(1.12);
+    animation-timing-function: ease-in-out;
+  }
+  16% {
+    transform: scale(0.97);
+    animation-timing-function: ease-in-out;
+  }
+  24% {
+    transform: scale(1.07);
+    animation-timing-function: ease-in-out;
+  }
+  32% {
+    transform: scale(0.99);
+    animation-timing-function: ease-in-out;
+  }
+  40% {
+    transform: scale(1.02);
+    animation-timing-function: ease-in-out;
+  }
+  48%,
+  100% {
+    transform: scale(1);
+  }
+}
+.home-host-pulse {
+  animation: home-host-pulse 2.6s linear infinite;
+  will-change: transform;
+}
+
 /* B 版主視覺的照片淡出邊緣：只在電腦版用（手機版照片裁成拱門，不需要淡出） */
 @media (min-width: 1024px) {
   .stage-fade-lg {
@@ -191,7 +231,8 @@
   .stage-rise,
   .stage-photo,
   .stage-breathe,
-  .stage-drop {
+  .stage-drop,
+  .home-host-pulse {
     animation: none;
   }
   [data-reveal] {
