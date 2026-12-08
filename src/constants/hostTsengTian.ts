@@ -438,13 +438,13 @@ export const HOST_ERA_CHEER = {
   photos: [
     {
       // Rice 2026-12-09：「跟三上悠亞的事最新的」「po5zt-2這張」→ 她最新一則啦啦隊貼文（2026-11-30）裡的雙人合照。
-      // 貼文文字沒有寫旁邊是誰，所以 label、alt 先不寫名字；要寫要 Rice 給措辭。
+      // 貼文文字沒有寫旁邊是誰；label 是 Rice 2026-12-09 給的字，逐字（含兩種間隔點和空格）。alt 沒寫名字。
       src: `${IMG}/era/cheer-2026-new-season.jpg`,
       w: 960,
       h: 1280,
       alt: "曾甜和一位啦啦隊隊友穿白綠色制服，背靠背看向鏡頭",
       date: "2026.11",
-      label: "新球季開賽",
+      label: "新球季開賽・與隊友 三上悠亞 · 隊長 梓梓同場應援",
       quote: "新一季籃球季終於輪到我開賽啦…好開心又看到很多熟悉面孔",
       href: "https://www.instagram.com/p/DgXM0KPo5zt/",
     },

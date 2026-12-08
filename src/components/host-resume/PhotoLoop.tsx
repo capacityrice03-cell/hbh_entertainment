@@ -161,7 +161,8 @@ export default function PhotoLoop({ photos, label }: { photos: readonly EraPhoto
             // 照片下面的圖說：年月＋賽事名稱，再一句她貼文的原話。寬度跟著照片（w-0 min-w-full：圖說不會把這一格撐寬）
             const caption = (p.label || p.quote) && (
               <div className="mt-3 w-0 min-w-full px-1">
-                <p className="text-xs leading-snug text-stage-cream/90 md:text-sm">
+                {/* break-keep：小標只在空格和間隔點換行，不把人名、賽事名拆成兩行；真的放不下才硬斷 */}
+                <p className="text-xs leading-snug break-keep [overflow-wrap:anywhere] text-stage-cream/90 md:text-sm">
                   {p.date && <span className="mr-2 text-stage-mute tabular-nums">{p.date}</span>}
                   {p.label}
                 </p>
