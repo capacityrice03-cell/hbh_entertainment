@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { HOST, HOST_SOCIALS, HOST_STATS_MAIN, type HostStat } from "@/constants/hostTsengTian";
 import CountUp from "./CountUp";
 import Reveal from "./Reveal";
@@ -66,12 +67,16 @@ export default function Stats() {
             ))}
           </ul>
           {/* 邀約按鈕（Rice 2026-12-09：「fb曾甜粉絲頁 下方加一個按鈕 主持/活動 邀約洽詢 聯至最底下」）：點了捲到最下面的聯絡區 */}
-          <a
-            href="#contact"
-            className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-stage-accent px-7 py-3.5 text-base font-semibold tracking-wide text-stage-ink transition-opacity hover:opacity-90 sm:w-fit md:mt-10 md:px-9 md:text-lg"
-          >
-            {HOST.ctaInquiry}
-            <span aria-hidden="true">↓</span>
+          {/* 按鈕是一張小圖（Rice：「按鈕設計小顆的做成和上方風格相符的圖片吧」），字在圖裡，替代文字是同一句 */}
+          <a href="#contact" className="mt-6 block w-fit transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 md:mt-8">
+            <Image
+              src={HOST.ctaInquiryImage.src}
+              alt={HOST.ctaInquiry}
+              width={HOST.ctaInquiryImage.w}
+              height={HOST.ctaInquiryImage.h}
+              sizes="(min-width: 768px) 280px, 248px"
+              className="h-16 w-auto md:h-[72px]"
+            />
           </a>
         </Reveal>
       </div>

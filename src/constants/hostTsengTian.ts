@@ -37,6 +37,10 @@ export const HOST = {
   cta: "邀約主持", // 草稿。現在只有 B 版在用
   // A 版 IG／FB 兩張圖下面的按鈕，點了捲到最下面的聯絡區（Rice 2026-12-09 給的字，逐字）
   ctaInquiry: "主持/活動 邀約洽詢",
+  // 按鈕做成圖片（Rice 2026-12-09：「按鈕設計小顆的做成和上方風格相符的圖片吧」）：跟上面 IG／FB 兩張圖同一套畫法
+  // （同底色、清松手寫體、橘色手寫底線）。圖是顯示大小的 3 倍。上面的 ctaInquiry 當圖片的替代文字（搜尋引擎、螢幕閱讀器讀這個）。
+  // 改字或重出圖：素材/_claude工作/host-resume/social-cards/make_cta_button.py
+  ctaInquiryImage: { src: `${IMG}/cta-inquiry.png`, w: 745, h: 192 },
   photo: {
     src: `${IMG}/apl-2026.jpg`,
     w: 1567,
