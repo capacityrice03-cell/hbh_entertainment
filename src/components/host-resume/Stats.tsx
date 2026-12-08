@@ -37,12 +37,12 @@ export default function Stats() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 max-w-2xl text-[13px] leading-relaxed text-pretty text-stage-mute md:mt-5 md:text-base">
-                {main.label}
-              </p>
+              <p className="mt-3 text-[13px] leading-relaxed text-stage-cream md:mt-5 md:text-base">{main.lines[0]}</p>
+              <p className="max-w-2xl text-[13px] leading-relaxed text-pretty text-stage-mute md:text-base">{main.lines[1]}</p>
               <p className="mt-1 text-xs leading-relaxed text-stage-mute/75 md:text-[13px]">
                 {main.notes.map((n, i) => (
                   <span key={n} className="whitespace-nowrap">
+                    {i === 0 ? main.notesLabel : ""}
                     {n}
                     {i < main.notes.length - 1 ? "、" : ""}
                   </span>
