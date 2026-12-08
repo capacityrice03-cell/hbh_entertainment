@@ -45,6 +45,10 @@ export const SITE = {
   },
 } as const;
 
+// 帳號 2（hbh_trip「RICE的旅遊娛樂研究」）的 YouTube 頻道：首頁「AI自動化社群更新」YouTube Shorts 那一排用（Rice 2026-12-09）。
+// 公司自己的頻道是上面的 SITE.contact.youtube，兩個不要混用。
+export const YT_TRIP_SHORTS = "https://www.youtube.com/@hbh_trip/shorts";
+
 // 網址丟到 LINE / FB 時的預覽卡片（標題 + 一句短描述 + 圖片）；Google 搜尋仍用上面的 SEO 標題與描述
 export const SHARE = {
   title: "好不好娛樂｜陪伴品牌成長的影音製作團隊",
