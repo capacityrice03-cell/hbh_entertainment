@@ -85,8 +85,8 @@ export const HOST_HISTORY: readonly { year: string; items: readonly string[] }[]
 export const HOST_HISTORY_OTHER: readonly { label: string; items: readonly string[] }[] = [
   {
     label: "節目",
-    // 寶島神很大的年份是 Rice 2026-12-08 說的「2019-2026」
-    items: ["三立台灣台《寶島神很大》主持人（2019–2026）", "狼谷育樂台《五廢單哩來》節目主持"],
+    // 寶島神很大的年份是 Rice 2026-12-08 說的「2019-2026」，2026-12-09 跟著上面的區塊改成 2027（Rice：「要啊」）
+    items: ["三立台灣台《寶島神很大》主持人（2019–2027）", "狼谷育樂台《五廢單哩來》節目主持"],
   },
   {
     label: "代言",

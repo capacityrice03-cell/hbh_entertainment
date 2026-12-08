@@ -45,7 +45,17 @@ export default function EraBand({
                 era.introKeepPhrases ? "break-keep [overflow-wrap:anywhere]" : ""
               }`}
             >
-              {era.intro}
+              {/* 介紹裡用 [[ ]] 包起來的字畫成橘色、放大一級（例：[[台灣]]；Rice 2026-12-09：「加顏色」「字放大」）。
+                  leading-none：放大的字不把那一行撐高 */}
+              {era.intro.split(/\[\[(.+?)\]\]/).map((part, i) =>
+                i % 2 === 1 ? (
+                  <span key={i} className="text-[1.3em] leading-none font-semibold text-stage-accent">
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
             </p>
             {/* 要特別凸顯的一句（例：得獎）：另起一行、字大一級、橘色 */}
             {era.highlight && (
