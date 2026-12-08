@@ -9,7 +9,16 @@ import { Year } from "./Timeline";
 export default function EraBand({
   era,
 }: {
-  era: { id: string; years: string; title: string; intro: string; highlight?: string; photos: readonly EraPhoto[] };
+  era: {
+    id: string;
+    years: string;
+    title: string;
+    intro: string;
+    highlight?: string;
+    /** 照片帶給螢幕閱讀器的名稱；沒給就用「年份 主持現場照片」 */
+    photosLabel?: string;
+    photos: readonly EraPhoto[];
+  };
 }) {
   return (
     <section id={`era-${era.id}`} aria-labelledby={`era-${era.id}-title`} className="py-10 lg:py-16">
@@ -34,7 +43,7 @@ export default function EraBand({
       </div>
 
       <Reveal className="mt-9 lg:mt-12">
-        <PhotoLoop photos={era.photos} label={`${era.years} 主持現場照片`} />
+        <PhotoLoop photos={era.photos} label={era.photosLabel ?? `${era.years} 主持現場照片`} />
         <div className="mx-auto mt-4 max-w-7xl px-5 lg:px-8">
           <p className="text-xs text-stage-mute md:text-sm">← 左右滑動看更多 →</p>
         </div>

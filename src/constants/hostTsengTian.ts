@@ -415,3 +415,95 @@ export const HOST_ERA_SHOW = {
     },
   ] as EraPhoto[],
 };
+
+// 啦啦隊的區塊，接在寶島神很大後面（Rice 2026-12-09：「下一步做啦啦隊經歷」「放在節目主持人下方唷」「她最早加入時應該有PO文」）。
+// 做法同上面兩個區塊：照片＋她 IG 貼文的原句（只拿掉表情符號、主題標籤和中間幾行）＋連回原貼文。
+// years、title、intro、highlight、每張的 label 都是 AI 寫的草稿，Rice 還沒選。
+// 查證：2024-10-13 球隊官方 IG 歡迎文（背號 66、「首次跨足啦啦隊」）、TVBS 2024-10-15 開季記者會；
+// 2025–26 球季總冠軍：她 2026-06-07 的貼文（照片背板寫 TPBL 2025-26 FINALS CHAMPIONS）、三立 2026-06-03。
+// 球隊正式名稱是「福爾摩沙夢想家」（TPBL，主場台中）；頁面其他地方寫的「台中夢想家啦啦隊」是 Rice 之前選的寫法，沒有動。
+// 不放：她的病況（私人話題）。原圖和候選總覽在 素材/_claude工作/host-resume/ig/cheer/（sheet-1～3.jpg），
+// 換照片改 export_public.py 的對照表再跑一次。
+export const HOST_ERA_CHEER = {
+  id: "cheer",
+  years: "2024–2026",
+  title: "福爾摩沙夢想家啦啦隊 Formosa Sexy 成員", // 草稿
+  intro:
+    "2024 年 10 月，曾甜加入 TPBL 福爾摩沙夢想家的啦啦隊 Formosa Sexy，背號 66，第一次以啦啦隊成員的身分站上職籃球場，主持工作之外，持續在台中主場應援。", // 草稿
+  highlight: "2025–26 球季，夢想家拿下 TPBL 總冠軍。", // 草稿
+  photosLabel: "2024–2026 啦啦隊應援照片",
+  photos: [
+    {
+      src: `${IMG}/era/cheer-2024-debut.jpg`,
+      w: 960,
+      h: 1200,
+      alt: "曾甜穿白色啦啦隊制服，在夢想家主場的球場上拿著加油棒應援",
+      date: "2024.10",
+      label: "開幕戰・啦啦隊初登板",
+      quote: "首先恭喜夢想家開幕戰二連勝啦～ 也是我的Formosa sexy夢想家啦啦隊初登板",
+      href: "https://www.instagram.com/p/DBWMd9AP8FM/",
+    },
+    {
+      src: `${IMG}/era/cheer-2025-regular-season.jpg`,
+      w: 960,
+      h: 1199,
+      alt: "曾甜穿黑色啦啦隊制服，在球場邊笑著伸手比向前方",
+      date: "2025.04",
+      label: "例行賽最後一場應援",
+      quote: "這是例行賽最後上場應援 接下來就季後賽有沒有緣份再見嘍",
+      href: "https://www.instagram.com/p/DIfhUEfB5Bt/",
+    },
+    {
+      src: `${IMG}/era/cheer-2025-first-season.jpg`,
+      w: 960,
+      h: 1280,
+      alt: "曾甜穿夢想家的白色球衣，把籃球舉在肩上",
+      date: "2025.06",
+      label: "第一個球季結束",
+      quote: "對我來說，這也是第一次成為啦啦隊的一員，從緊張到投入，從學習到享受",
+      href: "https://www.instagram.com/p/DKqgmnghtMd/",
+    },
+    {
+      src: `${IMG}/era/cheer-2025-second-year.jpg`,
+      w: 960,
+      h: 1280,
+      alt: "曾甜穿白色啦啦隊制服的形象照，一手插腰、一手比在臉旁",
+      date: "2025.10",
+      label: "TPBL 開季・第二年",
+      quote: "TPBL籃球開季啦 夢想家啦啦隊第二年 請多指教",
+      href: "https://www.instagram.com/p/DQBpnPiEa6d/",
+    },
+    {
+      src: `${IMG}/era/cheer-2026-champions.jpg`,
+      w: 960,
+      h: 1280,
+      alt: "曾甜在夢想家主場的總冠軍背板前張開雙手，空中飄著金色彩帶",
+      date: "2026.06",
+      label: "TPBL 2025–26 總冠軍",
+      quote: "才加入夢想家第二年 就能一起參與到這麼榮耀的時刻…在主場拋下綠色彩帶那刻 真的感到好不可思議",
+      href: "https://www.instagram.com/p/DZSI8B3Ac2p/",
+    },
+    {
+      src: `${IMG}/era/cheer-2026-third-year.jpg`,
+      w: 960,
+      h: 1280,
+      alt: "曾甜穿白色啦啦隊制服和百褶裙的形象照，單腳抬起",
+      date: "2026.10",
+      label: "第三年",
+      quote: "加入夢想家的第三年開始 甜姨持續登錄中",
+      href: "https://www.instagram.com/p/DejMiAOgXSu/",
+    },
+    {
+      // Rice 2026-12-09：「跟三上悠亞的事最新的」「你剛剛有截到」→ 放她最新一則啦啦隊貼文（2026-11-30）裡的雙人合照。
+      // 貼文文字沒有寫旁邊是誰，所以 label、alt 先不寫名字；要寫要 Rice 給措辭。
+      src: `${IMG}/era/cheer-2026-new-season.jpg`,
+      w: 960,
+      h: 1280,
+      alt: "曾甜和一位啦啦隊隊友穿白綠色制服，背靠背看向鏡頭",
+      date: "2026.11",
+      label: "新球季開賽",
+      quote: "新一季籃球季終於輪到我開賽啦…好開心又看到很多熟悉面孔",
+      href: "https://www.instagram.com/p/DgXM0KPo5zt/",
+    },
+  ] as EraPhoto[],
+};
