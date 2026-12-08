@@ -1,0 +1,125 @@
+// 主持人履歷頁：曾甜（預覽用）。
+// 這裡的文字全部是草稿（Rice 還沒定稿），逐字來自「預覽文字.md」，改措辭要先問 Rice。
+// 沒有放進來的：娛樂城、賭城節目、健康、年齡、感情等私人話題。
+
+const IMG = "/images/hosts/tseng-tian";
+
+export type HostPhoto = { src: string; w: number; h: number; alt: string };
+
+export const HOST_PATH = "/hosts/tseng-tian/";
+
+export const HOST = {
+  en: "HOST", // 草稿
+  name: "曾甜", // 草稿
+  titles: [
+    "傳說對決職業聯賽官方主持人", // 草稿（她 IG 簡介原文）
+    "三立台灣台《寶島神很大》主持人", // 草稿
+  ],
+  cta: "邀約主持", // 草稿
+  photo: {
+    src: `${IMG}/apl-2026.jpg`,
+    w: 1567,
+    h: 1045,
+    alt: "曾甜戴著耳機麥克風，雙手在頭上比愛心",
+  } satisfies HostPhoto,
+} as const;
+
+// 草稿
+export const HOST_STATS = [
+  { value: 6, unit: "年", label: "傳說對決官方賽事主持，2020 年至今" },
+  { value: 21, unit: "場", label: "傳說對決賽事與活動" },
+  { value: 4, unit: "屆", label: "國際賽：APL 2023、AIC 2024、APL 2025、APL 2026" },
+] as const;
+
+export type TimelineEntry = {
+  year: string;
+  /** 年份還沒確認時標註，畫面上年份照常顯示 */
+  yearNote?: string;
+  title: string;
+  /** 其他行；原稿用「／」分隔的項目，這裡拆成一項一行 */
+  lines: readonly string[];
+  /** 有照片的年份才會做成大圓角區塊 */
+  photos?: { main: HostPhoto; small: readonly HostPhoto[] };
+};
+
+// 新到舊，2026 在最上面。全部草稿。
+export const HOST_TIMELINE: readonly TimelineEntry[] = [
+  {
+    year: "2026",
+    title: "傳說對決十週年總決賽，台北大巨蛋",
+    lines: ["傳說對決 APL 2026 國際賽，越南峴港", "傳說對決城市賽五站", "六都電競總決賽，連續第三年"],
+    photos: {
+      main: {
+        src: `${IMG}/gcs-final-stage.jpg`,
+        w: 1567,
+        h: 1045,
+        alt: "曾甜在傳說對決 GCS 總冠軍賽舞台訪問選手",
+      },
+      small: [
+        {
+          src: `${IMG}/apl-2026-grand-final.jpg`,
+          w: 1567,
+          h: 1045,
+          alt: "曾甜在傳說對決 APL 2026 國際賽總決賽場館，伸手介紹後方的舞台",
+        },
+        {
+          src: `${IMG}/major-six-2026.jpg`,
+          w: 1567,
+          h: 1045,
+          alt: "曾甜在六都電競舞台上拿著麥克風，旁邊站著四位來賓",
+        },
+      ],
+    },
+  },
+  {
+    year: "2025",
+    title: "傳說對決 APL 國際賽，泰國曼谷",
+    // 第 2 行是配合照片加的（照片是 2025 夏季總冠軍賽，IG 2025-10-25 貼文寫的賽事名稱和場地），草稿
+    lines: ["累計第 6 次主持職業聯賽總冠軍賽", "傳說對決 GCS 夏季職業聯賽總冠軍賽，台北和平籃球館"],
+    photos: {
+      main: {
+        src: `${IMG}/gcs-2025-summer-throne.jpg`,
+        w: 1567,
+        h: 1045,
+        alt: "曾甜穿白色禮服，坐在傳說對決 GCS 賽事舞台的藍色王座上",
+      },
+      small: [],
+    },
+  },
+  {
+    year: "2024",
+    title: "傳說對決 AIC 國際賽，越南胡志明市",
+    lines: ["台北國際電玩展 神魔之塔主舞台", "六都電競總決賽"],
+  },
+  {
+    year: "2023",
+    title: "第一次主持國際賽：傳說對決 APL，泰國曼谷",
+    lines: ["劍湖山跨年晚會主持，連續第二年"],
+  },
+  {
+    year: "2022",
+    title: "劍湖山跨年晚會主持",
+    lines: ["傳說對決夏季總決賽主持"],
+  },
+  {
+    year: "2021",
+    title: "第一次主持傳說對決夏季總決賽",
+    lines: [],
+  },
+  {
+    year: "2020",
+    title: "加入傳說對決職業聯賽主持",
+    lines: [],
+  },
+  {
+    year: "2019",
+    yearNote: "待確認",
+    title: "加入三立《寶島神很大》主持群",
+    lines: [],
+  },
+  {
+    year: "2014",
+    title: "離開台南的廟會舞台，北上發展",
+    lines: [],
+  },
+];
