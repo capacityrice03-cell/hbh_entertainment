@@ -5,15 +5,14 @@
 // Rice 2026-12-08：這頁先乾淨呈現曾甜本人，不放好不好娛樂的 Logo、公司名、公司色，所以不用官網共用的頁首、聯絡區、頁尾；
 // 標題和分享卡片也不帶公司名（官網之後做一個區塊連結過來）。
 // 文字還是草稿，放在 src/constants/hostTsengTian.ts。已做：過往主持經歷（History，資料在 hostTsengTianHistory.ts）。
-// 一句定位（Rice 2026-12-09 選 B）放在數字下面、跟傳說對決那三行同一塊（Stats，Rice：「整合就好，放在6年20+底下」）；
-// 三段介紹（Rice 選版本1）在邀約按鈕下面（Intro）。
+// 主持介紹（Rice 2026-12-09）：數字下面五點（Stats；Rice 給的字）＋「過往主持經歷」標題下面一段客戶名稱（History）。
+// 不另外開一區。經過和字都在 hostTsengTian.ts 的 HOST_INTRO。
 // 還沒做：擅長類型、常見問題；2020–2024 橫式照片帶（EraBand）等 Rice 補照片才會出現。
 import type { Metadata } from "next";
 import Closing, { Colophon } from "@/components/host-resume/Closing";
 import EraBand from "@/components/host-resume/EraBand";
 import Hero from "@/components/host-resume/Hero";
 import History from "@/components/host-resume/History";
-import Intro from "@/components/host-resume/Intro";
 import Stats from "@/components/host-resume/Stats";
 import Timeline from "@/components/host-resume/Timeline";
 import { notoSansTC } from "@/components/host-resume/fonts";
@@ -68,7 +67,7 @@ const personLd = {
   "@type": "Person",
   "@id": `${SITE_URL}${HOST_PATH}#person`,
   name: HOST.name,
-  description: HOST_INTRO.lead, // 跟頁面上數字下面那句定位同一句（Rice 2026-12-09 選的 B 版）
+  description: HOST_INTRO.lead, // Rice 2026-12-09 選的定位句 B（完整句、名字當主詞）；畫面上是改短的五點寫法
   // 只列她做過的（簡歷和頁面上都有對應的經歷）
   knowsAbout: ["電競賽事主持", "活動主持", "電視節目主持", "記者會主持", "尾牙主持"],
   jobTitle: HOST.titles[0],
@@ -86,8 +85,6 @@ export default function HostTsengTianPage() {
       <main id="main" className="flex-1">
         <Hero />
         <Stats />
-        {/* 主持介紹三段（Rice 2026-12-09 選版本1）；位置接在數字區、社群圖、邀約按鈕下面。一句定位在 Stats 的數字下面 */}
-        <Intro />
         <section aria-labelledby="career-title" className="overflow-x-clip bg-stage-ink py-16 md:py-28">
           {/* 給搜尋引擎和螢幕閱讀器的段落標題（畫面上不顯示）：時間軸每一筆是它底下的 H3 */}
           <h2 id="career-title" className="sr-only">

@@ -7,6 +7,10 @@ import SocialCard from "./SocialCard";
 
 const NUM = "text-[2.75rem] leading-none md:text-[clamp(4rem,6.5vw,6.5rem)]";
 
+// 每一點前面的小圓點（橘色，跟數字的單位同色）
+const POINT =
+  "relative pl-4 before:absolute before:top-[0.7em] before:left-0.5 before:h-1 before:w-1 before:rounded-full before:bg-stage-accent md:pl-5 md:before:h-[5px] md:before:w-[5px]";
+
 function Num({ s }: { s: HostStat }) {
   return (
     <p className="flex shrink-0 items-baseline gap-1.5 font-semibold tracking-tight text-stage-cream md:gap-3">
@@ -38,21 +42,26 @@ export default function Stats() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-[13px] leading-relaxed text-stage-cream md:mt-5 md:text-base">{main.lines[0]}</p>
-              <p className="max-w-2xl text-[13px] leading-relaxed text-pretty text-stage-mute md:text-base">{main.lines[1]}</p>
-              <p className="mt-1 text-xs leading-relaxed text-stage-mute/75 md:text-[13px]">
-                {main.notes.map((n, i) => (
-                  <span key={n} className="whitespace-nowrap">
-                    {i === 0 ? main.notesLabel : ""}
-                    {n}
-                    {i < main.notes.length - 1 ? "、" : ""}
-                  </span>
+              {/* 數字下面五點（Rice 2026-12-09 給的排法：每點前面一個點，同一種字）。
+                  前三點是原本的三行（字沒動），第 4、5 點是 HOST_INTRO.points。點是畫出來的，不算在文字裡 */}
+              <ul className="mt-3 max-w-2xl space-y-1 text-[13px] leading-relaxed text-pretty text-stage-cream md:mt-5 md:space-y-1.5 md:text-base">
+                <li className={POINT}>{main.lines[0]}</li>
+                <li className={POINT}>{keepTogether(main.lines[1], HOST_INTRO.keep)}</li>
+                <li className={POINT}>
+                  {main.notes.map((n, i) => (
+                    <span key={n} className="whitespace-nowrap">
+                      {i === 0 ? main.notesLabel : ""}
+                      {n}
+                      {i < main.notes.length - 1 ? "、" : ""}
+                    </span>
+                  ))}
+                </li>
+                {HOST_INTRO.points.map((t) => (
+                  <li key={t} className={POINT}>
+                    {keepTogether(t, HOST_INTRO.keep)}
+                  </li>
                 ))}
-              </p>
-              {/* 一句定位（Rice 2026-12-09 選的 B 版）：Rice 說跟上面三行「整合就好，放在6年20+底下」，所以接在同一塊、用同一種小字，不另外開一區 */}
-              <p className="mt-3 max-w-2xl text-[13px] leading-relaxed text-pretty text-stage-cream md:mt-4 md:text-base">
-                {keepTogether(HOST_INTRO.lead, HOST_INTRO.keep)}
-              </p>
+              </ul>
             </div>
             {/* 「7 年 寶島神很大」Rice 2026-12-08 說先刪除；資料還在 HOST_STATS_SIDE（B 版在用），要加回來再放這裡 */}
           </div>

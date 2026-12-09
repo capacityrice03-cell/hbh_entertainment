@@ -1,4 +1,6 @@
+import { HOST_INTRO } from "@/constants/hostTsengTian";
 import { HOST_HISTORY, HOST_HISTORY_OTHER, HOST_HISTORY_TITLE } from "@/constants/hostTsengTianHistory";
+import { keepTogether } from "./keepTogether";
 
 // 「過往主持經歷」：整份經歷用文字列出來（Rice 2026-12-08：「過往經歷也要列出」）。
 // 故意不做動畫、不收合：每一筆都直接寫在頁面上，搜尋引擎和 AI 才讀得到。
@@ -26,6 +28,10 @@ export default function History() {
     <section id="history" className="bg-stage-ink px-5 py-14 md:py-24 lg:px-8">
       <div className="mx-auto max-w-4xl">
         <h2 className="font-stage text-3xl leading-tight text-stage-cream md:text-[2.5rem]">{HOST_HISTORY_TITLE}</h2>
+        {/* 標題下面一段：尾牙、記者會這幾場的客戶名稱（Rice 2026-12-09：「把三段只留第三段，移至過往主持經歷」） */}
+        <p className="mt-5 max-w-3xl text-[15px] leading-[1.85] text-pretty text-stage-cream/85 md:mt-6 md:text-base">
+          {keepTogether(HOST_INTRO.historyNote, HOST_INTRO.keep)}
+        </p>
         <div className="mt-8 border-t border-stage-line md:mt-10">
           {HOST_HISTORY.map((g) => (
             <Group
