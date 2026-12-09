@@ -94,6 +94,7 @@ export const HOST_HISTORY_OTHER: readonly { label: string; items: readonly strin
   },
   {
     label: "啦啦隊",
-    items: ["台中夢想家啦啦隊 Formosa Sexy 成員"],
+    // Rice 2026-12-09：跟數字下面第 5 點一起改成「福爾摩沙夢想家」（原本寫「台中夢想家啦啦隊」）
+    items: ["福爾摩沙夢想家啦啦隊 Formosa Sexy 成員"],
   },
 ];
