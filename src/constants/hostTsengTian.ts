@@ -641,7 +641,12 @@ export const HOME_FEATURE = {
   label: "主持人 曾甜，活動/尾牙：主持邀約 敲曾甜",
   // 去背人物：cut-silver（銀色服裝、雙手扶頭上的墨鏡），裁掉透明邊
   person: { src: `${IMG}/home-person.png`, w: 900, h: 1013, alt: "曾甜，雙手扶著頭上的墨鏡" } satisfies HostPhoto,
-  name: { src: `${IMG}/home-name.png`, w: 569, h: 365, alt: "曾甜" } satisfies HostPhoto,
+  // 大名字拆成兩層，中間夾人物（Rice 2026-12-09：「甜字左右拆分成：舌(1),甘(2),曾甜本人圖(3)，做圖層分離：(2)最高>(3)>(1)最低」）。
+  // nameBack＝只有「舌」（人物下面）；nameFront＝「曾」＋「甘」＋橘色筆刷（人物上面）。兩張同一個畫布大小，用同一組位置疊起來。
+  // 「曾」和筆刷放上層是 AI 定的（Rice 只講了甜字的兩半）。
+  // 重出：先 make_home_texts.py 出整張 home-name.png，再 make_home_name_layers.py 拆兩層（都在 素材/_claude工作/host-resume/social-cards/）
+  nameBack: { src: `${IMG}/home-name-back.png`, w: 569, h: 365, alt: "" } satisfies HostPhoto,
+  nameFront: { src: `${IMG}/home-name-front.png`, w: 569, h: 365, alt: "曾甜" } satisfies HostPhoto,
   cta: { src: `${IMG}/home-cta.png`, w: 473, h: 114, alt: "主持邀約 敲曾甜" } satisfies HostPhoto,
   // 框裡橘色的那行字：原本沿用曾甜頁的「主持人」藝術字，上方加了標題「主持人」後重複，
   // Rice 2026-12-09：「改成 活動/尾牙 換個字體」→ 滿黑體（Rice 買的商用授權，可用在網站上的圖片，不可當 Webfont），做成去背圖。
