@@ -84,6 +84,8 @@ export default function Stats() {
           {/* 按鈕是一張小圖（Rice：「按鈕設計小顆的做成和上方風格相符的圖片吧」），字在圖裡，替代文字是同一句 */}
           {/* 位置（Rice 2026-12-09：「這一個貼圖置中，網頁版另設置」）：手機在畫面正中間；
               電腦、平板兩張圖並排時，放在兩張圖合起來的正中間下面（外層 max-w-5xl 跟上面兩張圖同寬） */}
+          {/* 大小：手機寬 306px（圖的 1/3，字高跟換字體前一樣）、電腦平板 345px；螢幕比 346px 窄時跟著縮，不會超出畫面。
+              兩邊加箭頭後圖變寬（Rice 2026-12-09：「箭頭改兩邊都有」），所以改用寬度定大小 */}
           {/* 動態（Rice 2026-12-09：「做落下下墜的動態感」）：貼圖一直重複「掉下來、落地彈兩下」，寫在 globals.css 的 .stage-drop */}
           <div className="max-w-5xl">
             <a
@@ -95,8 +97,8 @@ export default function Stats() {
                 alt={HOST.ctaInquiry}
                 width={HOST.ctaInquiryImage.w}
                 height={HOST.ctaInquiryImage.h}
-                sizes="(min-width: 768px) 298px, 265px"
-                className="stage-drop h-16 w-auto md:h-[72px]"
+                sizes="(min-width: 768px) 345px, 306px"
+                className="stage-drop h-auto w-[306px] max-w-full md:w-[345px]"
               />
             </a>
           </div>
